@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07030f">
+<title>Name The Track — Ultimate EDM Music Quiz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314062b'/><path stroke='%23ff2bd6' stroke-width='4' stroke-linecap='round' d='M8 20v-6M16 25V7M24 21v-9'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#07030f; --bg2:#14062b; --text:#f4efff; --muted:#a99cc9;
+  --purple:#a855f7; --blue:#22d3ee; --magenta:#ff2bd6; --green:#22e58a; --red:#ff4d6d; --gold:#ffd166;
+  --glass:rgba(255,255,255,.055); --line:rgba(190,150,255,.18);
+  --display:'Unbounded','Arial Black',system-ui,sans-serif; --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;min-height:100dvh;line-height:1.45;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(80vmax 60vmax at 12% -10%,rgba(124,43,220,.45),transparent 60%),
+  radial-gradient(70vmax 50vmax at 105% 25%,rgba(34,150,238,.25),transparent 62%),
+  radial-gradient(70vmax 50vmax at 40% 120%,rgba(255,43,214,.22),transparent 60%),
+  linear-gradient(var(--bg),var(--bg2))}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+
+.topbar{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.brand{font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.06em;white-space:nowrap}
+.brand b{color:var(--magenta);text-shadow:0 0 14px var(--magenta)}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topbar nav button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:.8rem;font-weight:700}
+.topbar nav button.on{border-color:var(--purple);box-shadow:0 0 16px rgba(168,85,247,.5)}
+
+main{max-width:1040px;margin:0 auto;padding:0 16px 130px}
+.screen{display:none}
+.screen.active{display:block;animation:enter .45s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+h2{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;color:#d9c9ff}
+.muted{color:var(--muted);font-size:.85rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:99px;font-weight:800;
+  border:1px solid var(--line);background:var(--glass);transition:transform .15s,box-shadow .2s,opacity .2s;text-decoration:none;color:var(--text);font-size:.9rem}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 24px rgba(168,85,247,.4)}
+.btn:disabled{opacity:.45}
+.btn-main{border:0;font-family:var(--display);letter-spacing:.06em;color:#fff;
+  background:linear-gradient(100deg,var(--magenta),var(--purple) 50%,#2f8cff);background-size:180% 100%;animation:shift 5s ease-in-out infinite alternate;
+  box-shadow:0 0 30px rgba(255,43,214,.45),0 0 60px rgba(47,140,255,.25)}
+.btn-start{font-size:.95rem;padding:14px 34px;margin-top:12px}
+@keyframes shift{to{background-position:100% 0}}
+
+/* Home */
+.hero{text-align:center;padding:26px 0 8px;position:relative}
+.first{position:absolute;right:0;top:-6px;z-index:3;display:flex;flex-direction:column;align-items:flex-end}
+.first-pill{display:inline-flex;align-items:center;border-radius:99px;border:1px solid var(--line);background:rgba(10,4,24,.55);color:var(--muted)}
+.first-head{padding:7px 3px 7px 12px;color:inherit;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+.first-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:3px;border-radius:50%;color:inherit}
+.first-pill:hover,.first-head[aria-expanded="true"]{color:var(--text)}
+.first-x:hover{color:var(--text)}
+.first-note{position:absolute;right:0;top:calc(100% + 6px);width:min(270px,82vw);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(18,8,40,.97);box-shadow:0 10px 30px rgba(0,0,0,.45);color:var(--muted);font-size:.78rem;line-height:1.4;text-align:left}
+.first-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,2,14,.62);backdrop-filter:blur(3px)}
+.first-modal[hidden]{display:none}
+.first-card{width:min(320px,100%);padding:20px 20px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(18,8,40,.98);box-shadow:0 16px 50px rgba(0,0,0,.55);text-align:center;color:var(--muted);font-size:.88rem;line-height:1.45}
+.first-card b{display:block;color:var(--text);font-size:1rem;margin-bottom:6px}
+.first-card p{margin:0 0 14px}
+.first-card .btn{padding:9px 22px;border-radius:99px;border:1px solid var(--purple);background:var(--glass);color:var(--text);font-weight:800}
+.first-note[hidden],.first[hidden]{display:none}
+.logo{font-family:var(--display);font-weight:900;line-height:.95;text-transform:uppercase}
+.logo span{display:block}
+.logo span:first-child{font-size:clamp(1.5rem,6vw,3.4rem);letter-spacing:.18em;text-shadow:0 0 24px rgba(34,211,238,.7)}
+.logo span:last-child{font-size:clamp(3.6rem,16vw,9.4rem);letter-spacing:-.02em;padding:0 .05em;
+  background:linear-gradient(95deg,var(--blue),var(--purple) 45%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 34px rgba(168,85,247,.75));animation:pulse 1.875s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 58px rgba(255,43,214,.9))}}
+.tag{color:var(--muted);margin:12px 0 18px;font-weight:600}
+.eq{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:38px;margin-bottom:22px}
+.eq i{width:5px;height:100%;border-radius:4px;background:linear-gradient(var(--magenta),var(--blue));transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stats.two{grid-template-columns:repeat(2,1fr)}
+.rules{margin-top:10px;font-size:.8rem}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:11px 6px;text-align:center;min-width:0}
+.stat b{display:block;font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.loader{margin-top:12px;text-align:left}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--magenta));transition:width .4s}
+.loader-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.loader-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link{color:var(--blue);font-weight:700;font-size:.82rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.warn{border-color:rgba(255,209,102,.5);background:rgba(255,190,60,.09);text-align:left}
+.warn ul{margin:8px 0 12px 18px;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+
+.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.opt{display:flex;gap:11px;align-items:center;text-align:left;padding:13px;border-radius:16px;border:1px solid var(--line);background:rgba(10,4,24,.5);transition:.18s}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px)}
+.opt .ico{font-size:1.5rem}
+.opt b{display:block;font-size:.93rem}
+.opt small{display:block;color:var(--muted);font-size:.75rem}
+.opt.on,.chip.on{border-color:var(--magenta);background:linear-gradient(135deg,rgba(255,43,214,.24),rgba(80,60,255,.28));box-shadow:0 0 20px rgba(255,43,214,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(10,4,24,.5);font-size:.83rem;font-weight:700;transition:.15s}
+.chip small{color:var(--muted);margin-left:5px;font-weight:600}
+
+.startbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,4,24,.88);border-top:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.startbar>div{max-width:1008px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.startbar .info{min-width:0;font-size:.8rem}
+.startbar .info b{display:block;font-size:.9rem}
+.startbar .btn{flex:none}
+
+/* Game */
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.hud .quit{justify-self:start;padding:8px 13px;font-size:.8rem}
+.qnum{font-family:var(--display);font-size:.85rem;text-align:center}
+.hud .score{justify-self:end;text-align:right}
+.score b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--blue);text-shadow:0 0 18px var(--blue);font-variant-numeric:tabular-nums;line-height:1.1}
+.score small{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.substats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.substats .stat{padding:6px 2px;border-radius:11px}
+.substats .stat b{font-size:.85rem}
+.substats .stat small{font-size:.57rem;letter-spacing:.03em}
+.stage{position:relative;text-align:center;padding:14px}
+.deck{position:relative;height:230px}
+.deck canvas{width:100%;height:100%;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;font-size:2rem;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ff77e4,#8b2cf0 55%,#2563eb);box-shadow:0 0 34px rgba(255,43,214,.7),inset 0 0 22px rgba(255,255,255,.25);transition:transform .15s}
+.play:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.06)}
+.play:disabled{filter:grayscale(.6);opacity:.6}
+.play svg{width:40px;height:40px;fill:#fff;display:block;margin:auto}
+.play .spin{width:38px;height:38px;margin:auto;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{font-weight:700;font-size:.88rem;min-height:1.4em}
+#wave{width:100%;height:42px;display:block;margin-top:6px}
+.meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+.controls .btn{padding:9px 15px;font-size:.83rem}
+.vol{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted)}
+.vol input{width:100px;accent-color:var(--magenta)}
+.timer{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--purple),var(--magenta))}
+.timer.low i{background:var(--red)}
+.prompt{font-family:var(--display);font-size:.82rem;text-align:center;margin:16px 0 4px;letter-spacing:.04em}
+.hintbox{display:grid;gap:7px;font-weight:700;font-size:.88rem}
+.hintbox .art-hint{position:relative;width:130px;height:130px;border-radius:14px;overflow:hidden}
+.art-hint img{width:100%;height:100%;object-fit:cover;filter:blur(9px) saturate(1.3);transform:scale(1.18)}
+.art-hint::after{content:'?';position:absolute;left:0;right:0;bottom:0;height:42%;display:flex;align-items:center;justify-content:center;background:rgba(14,5,32,.94);font:800 1.6rem var(--display);color:var(--magenta)}
+.groups{display:grid;gap:12px}
+.groups.two{grid-template-columns:1fr 1fr}
+.group h3{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 7px;text-align:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.groups.two .answers{grid-template-columns:1fr}
+.ans{display:flex;align-items:center;gap:11px;min-height:66px;padding:12px 14px;border-radius:17px;text-align:left;font-weight:800;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.065);transition:.16s;overflow-wrap:anywhere;animation:enter .35s ease both}
+.ans span{flex:none;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:rgba(168,85,247,.28);font-size:.75rem}
+.ans:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px);box-shadow:0 0 20px rgba(34,211,238,.3)}
+.ans:disabled{opacity:.5}
+.ans.picked{border-color:var(--blue);background:rgba(34,211,238,.2);opacity:1}
+.ans.correct{opacity:1;border-color:var(--green);background:rgba(34,229,138,.24);box-shadow:0 0 22px rgba(34,229,138,.45)}
+.ans.wrong{opacity:1;border-color:var(--red);background:rgba(255,77,109,.25);box-shadow:0 0 22px rgba(255,77,109,.35)}
+.lock{display:flex;margin:14px auto 0}
+
+.reveal{text-align:center}
+.verdict{font-family:var(--display);font-size:1.3rem;margin-bottom:12px}
+.verdict.correct{color:var(--green);text-shadow:0 0 20px var(--green)}
+.verdict.wrong{color:var(--red);text-shadow:0 0 20px var(--red)}
+.verdict.partial{color:var(--gold);text-shadow:0 0 20px var(--gold)}
+.reveal-body{display:flex;gap:18px;align-items:center;justify-content:center;text-align:left}
+.cover{width:170px;height:170px;border-radius:18px;object-fit:cover;box-shadow:0 0 34px rgba(168,85,247,.6);animation:pop .55s cubic-bezier(.2,1.5,.4,1) both;background:#1b0b38}
+@keyframes pop{from{transform:scale(.6) rotate(-7deg);opacity:0}}
+.reveal h4{font-size:1.25rem;line-height:1.25}
+.reveal .who{color:var(--blue);font-weight:800;margin:3px 0}
+.points{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:13px 0}
+.pill{font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--glass)}
+.pill.total{border-color:var(--blue);color:var(--blue)}
+.reveal .row{justify-content:center}
+.credit{font-size:.68rem;color:var(--muted);margin-top:9px}
+
+/* Results */
+.final{text-align:center;padding:22px 0 4px}
+.final .big{font-family:var(--display);font-weight:900;font-size:clamp(3rem,14vw,6rem);line-height:1.1;
+  background:linear-gradient(95deg,var(--blue),var(--purple),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(168,85,247,.7))}
+.rating{font-family:var(--display);color:var(--gold);font-size:1.05rem;margin:4px 0 10px}
+.stats.five{grid-template-columns:repeat(5,1fr)}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}
+.line img{width:52px;height:52px;border-radius:10px;background:#1b0b38}
+.line b{display:block;font-size:.9rem}
+.line small{display:block;font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.mark{text-align:right;font-weight:800;font-size:.8rem}
+.mark.correct{color:var(--green)}.mark.wrong{color:var(--red)}.mark.partial{color:var(--gold)}
+
+/* Library */
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px}
+.filters input[type=search],.filters select{width:100%;min-width:0;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:#150932;font-size:16px}
+.check{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;margin-top:11px}
+.check input{width:18px;height:18px;accent-color:var(--magenta)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin-top:14px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 310px}
+.tile .pic{position:relative;aspect-ratio:1;background:#1b0b38}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .pv{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;background:rgba(12,4,28,.82);border:1px solid var(--magenta);font-weight:900}
+.tile .tx{padding:10px 11px 12px;font-size:.74rem;color:var(--muted);flex:1}
+.tile b{display:block;color:var(--text);font-size:.85rem;line-height:1.3;overflow-wrap:anywhere}
+.badge{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;font-weight:800;font-size:.66rem;background:rgba(34,229,138,.18);color:var(--green)}
+.badge.no{background:rgba(255,77,109,.18);color:var(--red)}
+.lib-tabs{margin-bottom:12px}
+.lib.artists{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.artist-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 7px;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:17px}
+.artist-card img{width:100%;max-width:96px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#1b0b38}
+.artist-card b{font-size:.8rem;line-height:1.25;overflow-wrap:anywhere}
+.artist-card small{font-size:.7rem;color:var(--muted);font-weight:700}
+.lib-artist{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px}
+.lib-artist img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#1b0b38}
+.lib-artist .who{flex:1;min-width:130px;overflow-wrap:anywhere}
+.lib-artist .who b{display:block}
+.lib-artist .who small{color:var(--muted);font-weight:700;font-size:.76rem}
+
+.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-160%);width:min(440px,calc(100% - 28px));padding:12px 16px;border-radius:15px;
+  background:#221048;border:1px solid var(--magenta);box-shadow:0 10px 40px rgba(0,0,0,.6);font-weight:700;font-size:.85rem;text-align:center;transition:transform .35s,visibility .35s;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+dialog{margin:auto;width:min(520px,calc(100% - 28px));max-height:85vh;overflow:auto;border:1px solid var(--purple);border-radius:22px;background:#12072a;color:var(--text);padding:20px}
+dialog::backdrop{background:rgba(3,0,10,.75)}
+.diag{display:grid;gap:9px;margin-bottom:14px;font-size:.85rem}
+.diag div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.boot{max-width:560px;margin:20px auto;padding:16px;border:1px solid var(--gold);border-radius:16px;text-align:center}
+
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
+.rank{margin-top:12px;text-align:left}
+.rank>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.rank b{font-family:var(--display);font-size:.82rem;color:var(--gold)}
+.rank small{color:var(--muted);font-size:.72rem;font-weight:700}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.names:not(:empty){margin-top:10px}
+.names input{min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#150932;font-size:16px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.badge-card{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;opacity:.4;filter:grayscale(1)}
+.badge-card.got{opacity:1;filter:none;border-color:var(--gold);background:rgba(255,209,102,.1)}
+.badge-card span{display:block;font-size:1.5rem}
+.badge-card b{display:block;font-size:.8rem}
+.badge-card small{display:block;font-size:.68rem;color:var(--muted)}
+.powers{margin-bottom:0}
+.powers small{background:rgba(168,85,247,.4);border-radius:99px;padding:0 7px;font-size:.7rem}
+.ans.gone{opacity:.14;filter:grayscale(1);text-decoration:line-through;transform:none}
+.timer.low{animation:blink .5s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.45}}
+.fire{font-family:var(--display);font-size:1rem;color:var(--gold);text-shadow:0 0 18px #ff7a00;margin:-4px 0 12px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.news{display:table;margin:0 auto 10px;padding:7px 14px;border-radius:99px;border:1px solid var(--gold);background:rgba(255,209,102,.14);font-weight:800;font-size:.8rem;animation:pop .6s .15s cubic-bezier(.2,1.6,.4,1) both}
+.pill.total{font-size:.9rem;animation:pop .5s .1s cubic-bezier(.2,1.8,.4,1) both}
+.reveal.wrong{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.gate{text-align:center;padding:40px 18px}
+.gate h3{font-family:var(--display);font-size:1.3rem;margin-bottom:8px;overflow-wrap:anywhere}
+.gate .btn{margin-top:20px}
+.substats.party{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))!important}
+.substats.party .stat{overflow:hidden}
+.substats.party .stat small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.substats .stat.turn{border-color:var(--magenta);background:rgba(255,43,214,.22);box-shadow:0 0 16px rgba(255,43,214,.4)}
+.levelbig{font-family:var(--display);font-weight:900;font-size:clamp(1.8rem,9vw,4rem);line-height:1.15;margin:6px 0 12px;overflow-wrap:anywhere;
+  background:linear-gradient(95deg,var(--blue),var(--purple),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(168,85,247,.7))}
+.ask{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ask h3{font-family:var(--display);font-size:1.1rem}
+.ask .btn{width:min(360px,100%)}
+.ask .btn-main{padding:17px;font-size:1rem}
+.rankline{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rankline:last-child{border:0}
+.rankline span{font-size:1.4rem}
+.rankline b{display:block;overflow-wrap:anywhere}
+.rankline small{color:var(--muted);font-size:.74rem}
+.rankline strong{font-family:var(--display);color:var(--blue)}
+
+@media (max-width:640px){
+  .answers{grid-template-columns:1fr}
+  .groups.two{gap:8px}
+  .groups.two .ans{padding:9px;gap:7px;font-size:.8rem;min-height:62px}
+  .groups.two .ans span{display:none}
+  .substats{grid-template-columns:repeat(3,1fr)}
+  .deck{height:112px}
+  .play{width:80px;height:80px}
+  body.playing .topbar{display:none}
+  body.playing main{padding-top:10px;padding-bottom:40px}
+  #hudStats{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:6px}
+  #hudStats .stat{padding:4px 0}
+  #hudStats .stat b{font-size:.74rem}
+  #hudStats .stat small{display:block;font-size:.47rem;letter-spacing:0;overflow:hidden}
+  .stage{padding:8px 10px;margin-top:8px}
+  .stage .status{font-size:.78rem}
+  #wave{height:24px;margin-top:2px}
+  .stage .meta{font-size:.7rem}
+  .controls{margin:7px 0;gap:7px;flex-wrap:nowrap}
+  .controls .btn{padding:7px 10px;font-size:.74rem;white-space:nowrap}
+  .controls .vol{font-size:0;min-width:0}
+  .controls .vol input{width:100%;min-width:40px}
+  .controls .vol::before{content:'🔊';font-size:.85rem}
+  .controls .vol.locked{font-size:.62rem;line-height:1.2;text-align:left}
+  .controls .vol.locked::before{content:none}
+  .prompt{margin:10px 0 0;font-size:.72rem}
+  .controls.powers{margin:7px 0 0}
+  .controls.powers .btn{flex:1;padding:6px 4px}
+  .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .badge-card{padding:8px 4px}
+  .answers{gap:7px}
+  .ans{min-height:52px;padding:8px 12px;font-size:.9rem}
+  .reveal-body{flex-direction:column;text-align:center;gap:12px}
+  .cover{width:150px;height:150px}
+  .stats.five{grid-template-columns:repeat(2,1fr)}
+  .stats.five .stat:first-child{grid-column:span 2}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters input{grid-column:span 2}
+  .lib{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .lib.artists{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  .options{grid-template-columns:1fr}
+  .topbar{padding:11px 12px}
+  .topbar nav button{padding:6px 9px;font-size:.74rem}
+  .first-head{padding:6px 3px 6px 10px;font-size:.74rem}
+  .first-x{width:26px;height:26px}
+  .brand span{display:none}
+  main{padding-left:12px;padding-right:12px}
+  .startbar .btn{padding:14px 16px;font-size:.74rem}
+  .btn-start{font-size:.85rem;padding:13px 22px;margin-top:12px}
+  .logo span:last-child{font-size:clamp(2.9rem,14.5vw,6.8rem)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* short phone screens (browser toolbars showing): keep all four answers in view */
+@media (max-width:640px) and (max-height:700px){
+  .deck{height:88px}
+  .play{width:66px;height:66px}
+  .play svg{width:30px;height:30px}
+  #wave,.stage .status{display:none}
+  .substats .stat{padding:3px 2px}
+  .ans{min-height:0;padding-top:8px;padding-bottom:8px}
+  .groups .ans+.ans{margin-top:0}
+}
+
+.pagehead{font-family:var(--display);font-size:1.3rem;margin:6px 0 14px;text-align:center}
+#secondsList.locked .chip{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="topbar">
+  <button class="brand" data-nav="home" aria-label="Home"><b>▮▮▮</b> <span>NAME THE TRACK</span></button>
+  <nav>
+    <button data-nav="home" id="navHome">Play</button>
+    <button data-nav="library" id="navLibrary">Library</button>
+    <button data-nav="stats" id="navStats">My Stats</button>
+    <button id="navCheck">System Check</button>
+  </nav>
+</header>
+
+<main>
+  <div class="boot" id="boot">Starting the decks… If this message stays here, your viewer is not running JavaScript. Open this file in Chrome, Edge, Firefox or Safari (not in a file or email preview).</div>
+
+  <section class="screen" id="screen-home">
+    <div class="hero">
+      <div class="first" id="first" hidden>
+        <div class="first-pill">
+          <button class="first-head" id="firstBtn" aria-expanded="false" aria-controls="firstNote">First time here?</button>
+          <button class="first-x" id="firstX" aria-label="Dismiss"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="first-note" id="firstNote" role="note" hidden>The first visit loads all 3,000+ songs, which takes about 2 minutes. You can start playing right away while it loads. Next time it opens instantly.</div>
+      </div>
+      <h1 class="logo"><span>Name The</span><span>Track</span></h1>
+      <p class="tag">Real previews. Real anthems. How well do you know your EDM?</p>
+      <div class="eq" id="heroEq" aria-hidden="true"></div>
+      <div class="stats two">
+        <div class="stat"><b id="homePlayable">0</b><small>Playable tracks</small></div>
+        <div class="stat"><b id="homeArtists">0</b><small>Artists on deck</small></div>
+      </div>
+      <div class="rank"><div><b id="rankName"></b><small id="rankXp"></small></div><div class="bar"><i id="rankBar"></i></div></div>
+      <button class="btn btn-main btn-start" id="startHero">▶ START GAME</button>
+      <p class="muted rules" id="modeNote"></p>
+      <div class="loader">
+        <div class="bar"><i id="loadBar"></i></div>
+        <div class="loader-row"><span class="muted" id="loadText">Preparing the catalog…</span><button class="link" id="refreshBtn">Refresh catalog</button></div>
+      </div>
+      <div class="card warn" id="netHelp" hidden></div>
+    </div>
+
+        <div class="card"><h2>Difficulty</h2><div class="options" id="diffList"></div></div>
+    <div class="card"><h2>Seconds per song</h2><div class="chips" id="secondsList"></div><p class="muted" id="secondsInfo" style="margin-top:10px"></p></div>
+    <div class="card" hidden><h2>Players</h2><div class="chips" id="partyList"></div><div class="names" id="nameList"></div><p class="muted" id="partyInfo" style="margin-top:10px"></p></div>
+    <div class="card"><h2>Extras</h2><div class="chips" id="extraList"></div></div>
+    <div class="card"><h2>Genres</h2><div class="chips" id="genreList"></div>
+      <p class="muted" style="margin-top:10px">Pick one or more. Genres are assigned by artist and signature track, so they are a guide rather than an official label.</p></div>
+    <div class="card"><h2>Era</h2><div class="chips" id="eraList"></div>
+      <p class="muted" style="margin-top:10px">Years come from the <span class="source">Deezer</span> catalog. A re-issue can carry a later year than the original release.</p></div>
+    <div class="card" id="filterNote" hidden></div>
+    <p class="credit" style="text-align:center">Track data, artwork and previews provided courtesy of <span class="source">Deezer</span>. For personal, non-commercial play. Not affiliated with Apple, Deezer or any artist.</p>
+  </section>
+
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <button class="btn quit" id="quitBtn">✕ End</button>
+      <div class="qnum" id="qnum"></div>
+      <div class="score"><small>Score</small><b id="hudScore">0</b></div>
+    </div>
+    <div class="substats" id="hudStats"></div>
+
+    <div class="card gate" id="gate" hidden><h3 id="gateName"></h3><p class="muted">Pass the device over. The song loads when you're ready.</p><button class="btn btn-main btn-start" id="gateBtn">I'M READY ▶</button></div>
+
+    <div class="card stage" id="stage">
+      <div class="deck"><canvas id="viz" aria-hidden="true"></canvas><button class="play" id="playBtn" aria-label="Play clip"></button></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="controls powers" id="powerRow"></div>
+      <div class="controls">
+        <button class="btn" id="hintBtn">💡 Hint</button>
+        <label class="vol" id="volWrap">Volume <input type="range" id="volume" min="0" max="1" step="0.02" aria-label="Volume"></label>
+      </div>
+      <div class="timer" id="timer"><i id="timerFill"></i></div>
+      <div class="meta" style="justify-content:center"><span id="timerText"></span></div>
+    </div>
+
+    <div class="card reveal" id="reveal" hidden></div>
+    <div class="card hintbox" id="hintPanel" hidden></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="groups" id="answers"></div>
+    <button class="btn btn-main lock" id="lockBtn" hidden>LOCK IT IN</button>
+    <div class="card warn" id="outage" hidden>
+      <b>Previews are not loading.</b>
+      <p class="muted" style="margin:6px 0 12px">Several in a row failed, so this looks like a connection problem and not a bad track. Check your internet connection, and whether an ad blocker, firewall or VPN is blocking audio-ssl.itunes.apple.com. Your score is safe.</p>
+      <div class="row"><button class="btn btn-main" id="outageRetry">TRY AGAIN</button><button class="btn" id="outageEnd">End round</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-level"></section>
+
+  <section class="screen" id="screen-results"></section>
+
+  <section class="screen" id="screen-stats">
+    <h2 class="pagehead">My Stats</h2>
+    <div class="card"><h2>Your records</h2><div class="substats" id="recordStats"></div>
+      <div class="row" style="margin-top:12px;justify-content:space-between"><span class="muted" id="recordModes"></span><button class="link" id="resetRecords">Reset records</button></div></div>
+    <div class="card"><h2 id="awardTitle">Badges</h2><div class="badges" id="awardList"></div></div>
+  </section>
+
+  <section class="screen" id="screen-library">
+    <div class="card">
+      <h2>Music library</h2>
+      <div class="chips lib-tabs"><button class="chip on" data-libview="tracks" id="libTabTracks" aria-pressed="true">🎵 Tracks</button><button class="chip" data-libview="artists" id="libTabArtists" aria-pressed="false">🎤 Artists</button></div>
+      <div class="filters">
+        <input type="search" id="libSearch" placeholder="Search track or artist" aria-label="Search track or artist">
+        <select id="libGenre" aria-label="Genre"></select>
+        <select id="libEra" aria-label="Era"></select>
+        <select id="libSort" aria-label="Sort"><option value="fame">Most famous</option><option value="artist">Artist A–Z</option><option value="title">Title A–Z</option><option value="year">Newest first</option></select>
+        <select id="libArtistSort" aria-label="Sort artists" hidden><option value="name">Artist A–Z</option><option value="count">Most tracks</option><option value="fame">Most famous</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="libPlayable"> Playable only</label>
+      <div class="row" style="justify-content:space-between;margin-top:10px"><span class="muted" id="libCount"></span><button class="link" id="libRefresh">Refresh catalog</button></div>
+    </div>
+    <div class="card lib-artist" id="libArtist" hidden></div>
+    <div class="lib" id="libGrid"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn" id="libMore">Load more</button></div>
+    <p class="credit" style="text-align:center">Previews and artwork provided courtesy of <span class="source">Deezer</span>.</p>
+  </section>
+</main>
+
+<div class="startbar" id="startbar"><div>
+  <div class="info"><b id="pickInfo"></b><span class="muted" id="matchInfo"></span></div>
+  <button class="btn btn-main" id="startBtn">START GAME</button>
+</div></div>
+
+<dialog id="checkDialog">
+  <h2>System check</h2>
+  <div class="diag" id="diag"></div>
+  <div class="row"><button class="btn btn-main" id="diagPlay" hidden>PLAY TEST PREVIEW</button><button class="btn" id="diagClose">Close</button></div>
+</dialog>
+
+<div class="first-modal" id="firstModal" role="dialog" aria-label="First time here?" hidden>
+        <div class="first-card"><b>First time here?</b><p>The first visit loads all 3,000+ songs, which takes about 2 minutes. You can start playing right away while it loads. Next time it opens instantly.</p><button class="btn" id="firstOk">Got it</button></div>
+      </div>
+
+<script>
+'use strict';
+/* =====================================================================
+   NAME THE TRACK — configuration and artist catalog
+   Only SEARCH TERMS live here. Every track, artwork, year and preview
+   shown in the game is retrieved at runtime from Deezer (backup: iTunes).
+   ===================================================================== */
+
+const GENRES = {
+  br: 'Big Room', pr: 'Progressive House', el: 'Electro House', fh: 'Future House',
+  fbo: 'Future Bounce', th: 'Tech House', te: 'Techno / Melodic', bh: 'Bass House', fb: 'Future Bass',
+  tr: 'Trance', ps: 'Psytrance', hs: 'Hardstyle', hc: 'Hardcore', ds: 'Dubstep', db: 'Drum & Bass',
+  cm: 'Commercial EDM', an: 'Festival Anthems'
+};
+
+const ERAS = {
+  e2000: { label: '2000–2009', from: 2000, to: 2009 },
+  e2010: { label: '2010–2014', from: 2010, to: 2014 },
+  e2015: { label: '2015–2019', from: 2015, to: 2019 },
+  e2020: { label: '2020–2026', from: 2020, to: 2026 }
+};
+
+const MODES = {
+  endless: { icon: '♾️', name: 'Endless Mode',     desc: '3 lives. Every 10 songs: +1 life, or +500 if full', len: Infinity },
+};
+
+const DIFFS = {
+  easy:   { name: 'Easy',   seconds: 10, base: 100, speed: .5, hints: true,  desc: 'Huge hits' },
+  medium: { name: 'Medium', seconds: 9,  base: 200, speed: .5, hints: true,  desc: 'Famous cuts' },
+  hard:   { name: 'Hard',   seconds: 8,  base: 350, speed: .5, hints: true,  desc: 'Deeper cuts' },
+  expert: { name: 'Expert', seconds: 5,  base: 500, speed: .8, hints: false, desc: 'Obscure & remixes · no hints' }
+};
+
+/* The one time setting: how long each song plays, which is also the time to answer.
+   Each difficulty has its own default (above); every level takes one second off. */
+const SECONDS = [5, 8, 9, 10, 15];
+const MIN_SECONDS = 3;          // higher levels never go below this
+const SPEED_WINDOW = 20;        // the speed bonus fades out over this many seconds, whatever the setting
+const HINT_COSTS = [.15, .10, .10, .25];
+
+/* "Name|tier|genres|flags|search aliases|since"
+   tier 1 = superstar, 2 = well known, 3 = scene favourite.
+   flag s = ambiguous name: require an exact credit AND an electronic genre.
+   since = first year that counts for this artist: older or undated tracks are left out.
+   Order = loading priority (the first block makes the game playable fast). */
+const ARTIST_ROWS = [
+  'Martin Garrix|1|br,pr,fb,cm', 'Avicii|1|pr,cm', 'Hardwell|1|br,el', 'David Guetta|1|el,pr,cm',
+  'Dimitri Vegas & Like Mike|1|br,el||Dimitri Vegas;Like Mike', 'Swedish House Mafia|1|pr,el',
+  'Calvin Harris|1|el,cm,pr', 'Tiësto|1|tr,br,el,cm', 'W&W|1|br,tr', 'Zedd|1|el,cm,pr',
+  'The Chainsmokers|1|cm,fb', 'Marshmello|1|fb,cm', 'Alesso|1|pr,cm', 'KSHMR|1|br,el',
+  'Armin van Buuren|1|tr,pr', 'Skrillex|1|ds,el,bh',
+  'Daft Punk|1|el,cm', 'Fred again..|1|th,el', 'Vini Vici|2|ps,tr', 'Infected Mushroom|2|ps', 'Coone|2|hs||', 'Da Tweekaz|2|hs',
+  'Afrojack|1|el,br,cm', 'Nicky Romero|1|pr,br,el', 'DJ Snake|1|bh,cm,fb', 'Showtek|2|br,el,hs',
+  'VINAI|2|br,el|s', 'Steve Aoki|1|el,br', 'Fisher|1|th|s', 'Sub Focus|2|db', 'Headhunterz|2|hs',
+  'Oliver Heldens|2|fh', 'Above & Beyond|1|tr', 'Excision|2|ds', 'Major Lazer|1|cm,el',
+  'Kygo|1|cm', 'Axwell|2|pr||Axwell /\\ Ingrosso;Axwell Λ Ingrosso', 'Don Diablo|2|fh', 'Mike Williams|2|fbo|s',
+  'Angerfist|2|hc', 'Tchami|2|fh,bh|s', 'Illenium|2|fb,ds',
+  'Sebastian Ingrosso|2|pr||Axwell /\\ Ingrosso;Axwell Λ Ingrosso', 'Steve Angello|2|pr,el',
+  'R3HAB|2|el,br,cm', 'Blasterjaxx|2|br', 'Brennan Heart|2|hs', 'Chris Lake|2|th',
+  'Eric Prydz|2|pr,th', 'Deadmau5|1|el,pr', 'Knife Party|2|el,ds', 'Galantis|2|cm,pr',
+  'Alan Walker|1|cm', 'Brooks|2|fbo,fh|s', 'Wilkinson|2|db|s', 'John Summit|2|th',
+  'Kaskade|2|pr,el', 'Bassjackers|2|br', 'Quintino|2|br,el', 'DVBBS|2|br,el,cm', 'Timmy Trumpet|2|br',
+  'Will Sparks|3|br,el', 'Ummet Ozcan|3|br,tr', 'Dada Life|2|el',
+  'Deorro|2|el', 'Jay Hardway|3|br,fh', 'Julian Jordan|3|br', 'Matisse & Sadko|3|pr,br',
+  'DubVision|3|br,pr', 'Third Party|3|pr|s', 'Firebeatz|3|el,br,fh', 'Maurice West|3|br,tr',
+  'Maddix|3|br,th', 'Olly James|3|br', 'ANG|3|br,el|s',
+  'MATTN|3|br|s', 'Magnificence|3|br,pr|s', 'NWYR|3|tr,br', 'Chuckie|3|el,br|s',
+  'Dash Berlin|2|tr', 'Audien|3|pr', 'Nervo|3|pr,el,cm|s|NERVO', 'Otto Knows|3|pr', 'Sigala|2|cm',
+  'Lost Frequencies|2|cm', 'Sam Feldt|2|cm,fh', 'K-391|3|cm,fb',
+  'Wildstylez|2|hs', 'D-Block & S-te-Fan|2|hs||D-Block;S-te-Fan', 'Sub Zero Project|2|hs',
+  'Ran-D|3|hs', 'TNT|3|hs|s',
+  'Sound Rush|3|hs|s', 'Rebelion|3|hs,hc|s',
+  'Warface|3|hs,hc|s',
+  'Diplo|2|el,th,cm', 'Vintage Culture|3|th', 'Dom Dolla|2|th', 'MEDUZA|2|th,cm|s',
+  'Mau P|3|th|s', 'Yellow Claw|3|el,bh', 'NGHTMRE|3|ds,fb',
+  'Dimension|3|db|s', 'Pendulum|2|db|s', 'Netsky|3|db',
+  'Zeds Dead|3|ds', 'Virtual Riot|3|ds', 'Subtronics|3|ds',
+  'JOYRYDE|3|bh|s', 'Jauz|3|bh', 'Porter Robinson|2|el,fb', 'Dillon Francis|3|el,bh',
+  'Gryffin|3|fb,cm', 'San Holo|3|fb', 'Flume|2|fb|s',
+  'Martin Solveig|2|el,cm', 'Benny Benassi|2|el', 'Fedde Le Grand|2|el,br', 'Sander van Doorn|3|br,tr',
+  'Laidback Luke|3|el,br', 'Sandro Silva|3|br', 'Dyro|3|el,br', 'Tujamo|3|el,bh', 'Mesto|3|fbo,fh|s',
+  'Lucas & Steve|3|fh,fbo', 'Vicetone|3|pr,el',
+  'Joel Corry|2|cm,fh', 'Jax Jones|2|cm', 'Robin Schulz|2|cm', 'Felix Jaehn|3|cm',
+  'Bob Sinclar|3|cm,el', 'Dirty South|3|pr', 'Ferry Corsten|2|tr', 'Paul van Dyk|2|tr',
+  'ATB|2|tr,cm|s', 'James Hype|3|th,cm', 'ACRAZE|3|th|s',
+  'Disclosure|2|th,cm|s', 'Jonas Blue|2|cm', 'Alok|2|cm,bh|s', 'Duke Dumont|2|th,cm',
+  'Peggy Gou|2|th', 'Anyma|1|te|s', 'Charlotte de Witte|2|te', 'Amelie Lens|2|te', 'Astrix|3|ps', 'Skazi|3|ps', 'Omiki|3|ps,tr|s', 'Vegas (Brazil)|3|ps,tr|s|Vegas',
+  'Blastoyz|3|ps', 'Borgore|3|ds', 'Sunnery James & Ryan Marciano|3|br,th||Sunnery James;Ryan Marciano', 'Dannic|3|br,el',
+  'Danny Avila|3|br,el', 'MOTi|3|br,fh|s', 'Yves V|3|br,cm', 'Krewella|3|el,ds', 'Tale Of Us|3|te', 'ARTBAT|3|te',
+  'Adam Port|3|te', 'Black Coffee|3|te|s', 'Argy|2|te|s||2019'
+];
+
+/* Artists taken out of the game ("name;other spellings"). A song that credits one of them
+   anywhere (artist, featuring or remix) is left out. */
+const REMOVED_ROWS = [
+  'Clean Bandit', 'Atmozfears', 'Breathe Carolina', 'Chase & Status;Chase and Status', 'Cosmic Gate', 'Curbi', 'Dimitri K',
+  'Dr. Peacock', 'Frequencerz', 'Gareth Emery', 'Hard Driver', 'KEVU', 'Madeon', 'Malaa', 'Mariana BO',
+  'Miss K8', 'Noisecontrollers', 'Radical Redemption', 'SaberZ', 'Said The Sky', 'Sefa', 'Seven Lions',
+  'SLANDER', 'The Bloody Beetroots;Bloody Beetroots', 'Tom Swoon'
+];
+
+/* Single songs taken out of the game: "Artist|Title". Every version counts (remixes, edits),
+   but only when that artist is on the record. */
+const BLOCKED_ROWS = [
+  'Skrillex|Rumble', 'Fred again..|Rumble', 'Charlotte de Witte|Overdrive', 'Charlotte de Witte|High Street',
+  'Charlotte de Witte|One Mind', 'Danny Avila|Too Good To Be True', 'DJ Snake|Teka', 'Peso Pluma|Teka',
+  'Marshmello|Esta Vida', 'Manuel Turizo|Esta Vida', 'DJ Snake|Fuego', 'Tyga|Fuego',
+  'Diplo|Boom Bye Bye', 'Diplo|Wish', 'Diplo|Would U Still Love Me', 'DJ Snake|Tsunami'
+];
+
+const ARTISTS = ARTIST_ROWS.map((row, i) => {
+  const [name, tier, g, flags = '', alias = '', since = 0] = row.split('|');
+  return {
+    id: i, name, tier: +tier, genres: g.split(','), strict: flags.includes('s'),
+    aliases: [name, ...alias.split(';').filter(Boolean)], since: +since, priority: i
+  };
+});
+
+/* Artists that share members: never offered against each other. */
+const RELATED = [
+  ['Swedish House Mafia', 'Axwell', 'Sebastian Ingrosso', 'Steve Angello'],
+  ['W&W', 'NWYR'],
+  ['Major Lazer', 'Diplo'],
+  ['Tale Of Us', 'Anyma']
+];
+
+/* Signature tracks: "Artist|Title|genres" (* = festival anthem).
+   Used to rank fame and to run extra searches. A title appears in the game
+   ONLY if the music catalog actually returns it. */
+const FAMOUS_ROWS = [
+  'Martin Garrix|Animals|br,*', 'Martin Garrix|Tremor|br,*', 'Martin Garrix|Wizard|br,*',
+  'Martin Garrix|High On Life|pr,fb,*', 'Martin Garrix|Scared To Be Lonely|fb,cm',
+  'Martin Garrix|In The Name Of Love|fb,cm,*', 'Martin Garrix|Pizza|br,el',
+  'Martin Garrix|Forbidden Voices|pr,br,*', 'Martin Garrix|Proxy|br',
+  'Hardwell|Spaceman|br,*', 'Hardwell|Apollo|br,pr,*', 'Hardwell|Never Say Goodbye|br',
+  'Hardwell|Encoded|br', 'Hardwell|Run Wild|br,pr,*', 'Hardwell|Young Again|pr,*',
+  'Dimitri Vegas & Like Mike|Mammoth|br,*', 'Dimitri Vegas & Like Mike|Tremor|br,*',
+  'Dimitri Vegas & Like Mike|The Hum|br,*', 'Dimitri Vegas & Like Mike|Arcade|br,*',
+  'Dimitri Vegas & Like Mike|Higher Place|br,pr', 'Dimitri Vegas & Like Mike|Complicated|cm',
+  'W&W|Bigfoot|br,*', 'W&W|Rave After Rave|br,*', 'W&W|Thunder|br', 'W&W|Lift Off!|br',
+  'VINAI|Bounce Generation|br,*', 'VINAI|Raveology|br,*',
+  'Avicii|Levels|pr,*', 'Avicii|Wake Me Up|pr,cm,*', 'Avicii|The Nights|pr,cm,*',
+  'Avicii|Hey Brother|pr,cm', 'Avicii|Waiting For Love|pr,cm',
+  'Swedish House Mafia|Don\'t You Worry Child|pr,cm,*', 'Swedish House Mafia|Greyhound|el,*',
+  'Swedish House Mafia|Save The World|pr,*', 'Swedish House Mafia|One|pr,el,*',
+  'Alesso|Heroes|pr,cm,*', 'Alesso|Calling|pr,*', 'Alesso|Years|pr,*',
+  'David Guetta|Titanium|cm,el,*', 'David Guetta|Memories|cm,el', 'David Guetta|Play Hard|cm,el',
+  'David Guetta|Without You|cm,pr', 'David Guetta|When Love Takes Over|cm,el',
+  'Calvin Harris|Summer|cm,el', 'Calvin Harris|Feel So Close|cm,el,*', 'Calvin Harris|I\'m Not Alone|el,cm',
+  'Calvin Harris|This Is What You Came For|cm',
+  'Zedd|Clarity|el,cm,*', 'Zedd|Spectrum|el,pr,*',
+  'Nicky Romero|Toulouse|el,br,*', 'Nicky Romero|Legacy|pr,*',
+  'KSHMR|Secrets|br,*', 'KSHMR|Bazaar|br', 'Steve Aoki|Boneless|el,br',
+  'Afrojack|Take Over Control|el,cm', 'Tiësto|Adagio For Strings|tr,*', 'Tiësto|Red Lights|pr,cm',
+  'Tiësto|The Business|cm,th', 'Armin van Buuren|Blah Blah Blah|br,tr,*',
+  'Armin van Buuren|This Is What It Feels Like|pr,cm,*',
+  'Showtek|Booyah|br,el,*', 'Showtek|Cannonball|br,*', 'R3HAB|Samurai|el,br',
+  'The Chainsmokers|Don\'t Let Me Down|fb,cm', 'The Chainsmokers|Roses|fb,cm',
+  'Marshmello|Alone|fb,cm', 'DJ Snake|Turn Down for What|bh,cm', 'Major Lazer|Lean On|cm,el',
+  'Skrillex|Bangarang|ds,*', 'Vegas (Brazil)|Erva da Jamaica|ps,tr', 'Vegas (Brazil)|Wana|ps,tr', 'Vegas (Brazil)|Jiboya|ps,tr', 'Vegas (Brazil)|Butterfly|ps,tr',
+  'Vegas (Brazil)|Elipsy|ps,tr', 'Vegas (Brazil)|Shamamix|ps,tr', 'Vegas (Brazil)|Pratigi|ps,tr', 'Vegas (Brazil)|Answer From The Stars|ps,tr',
+  'Vegas (Brazil)|Tears of God|ps,tr', 'Vegas (Brazil)|Meditatiohm|ps,tr', 'Vegas (Brazil)|Jahbulam|ps,tr', 'Vegas (Brazil)|Dreamers|ps,tr',
+  'Vegas (Brazil)|Caixa Magica|ps,tr', 'Omiki|Na Le|ps,tr', 'Omiki|Balkan|ps,tr', 'Omiki|Devil In Me|ps,tr', 'Omiki|Psycho|ps,tr',
+  'Omiki|Ayla|ps,tr', 'Omiki|Sofia|ps,tr', 'Omiki|Todo|ps,tr', 'Illenium|To The Moon|fb,ds', 'Illenium|In My Arms|fb,ds', 'Illenium|Good Things Fall Apart|fb,ds', 'Illenium|All That Really Matters|fb,ds', 'Galantis|Runaway (U & I)|cm,pr', 'Don Diablo|Cutting Shapes|fh',
+  'Oliver Heldens|Gecko|fh,*', 'Timmy Trumpet|Freaks|br,el', 'Coone|Words From The Gang|hs',
+  'Da Tweekaz|Jägermeister|hs', 'Sub Zero Project|The Project|hs,*',
+  'Deadmau5|Strobe|pr', 'Eric Prydz|Opus|pr,*', 'Alan Walker|Faded|cm',
+  'Lost Frequencies|Are You With Me|cm', 'Fisher|Losing It|th,*', 'MEDUZA|Piece Of Your Heart|th,cm',
+  'Martin Solveig|Intoxicated|el,cm', 'Benny Benassi|Satisfaction|el',
+  'Daft Punk|One More Time|el,cm,*', 'Daft Punk|Around The World|el,*', 'Daft Punk|Harder Better Faster Stronger|el',
+  'Daft Punk|Get Lucky|cm', 'Daft Punk|Da Funk|el',
+  'Fred again..|Delilah|th,el', 'Fred again..|Marea|th', 'Fred again..|adore u|el,cm',
+  'Disclosure|Latch|th,cm,*', 'Disclosure|White Noise|th,cm', 'Disclosure|You & Me|th', 'Disclosure|Omen|th',
+  'Jonas Blue|Fast Car|cm', 'Jonas Blue|Perfect Strangers|cm', 'Jonas Blue|Mama|cm', 'Jonas Blue|Rise|cm',
+  'Alok|Hear Me Now|cm,bh,*', 'Alok|Deep Down|cm',
+  'Duke Dumont|Need U (100%)|th,cm', 'Duke Dumont|I Got U|th,cm', 'Duke Dumont|Ocean Drive|cm',
+  'Peggy Gou|(It Goes Like) Nanana|th,*', 'Peggy Gou|Starry Night|th',
+  'Sunnery James & Ryan Marciano|Coffee Shop|br,th', 'Sunnery James & Ryan Marciano|Savages|th',
+  'Sunnery James & Ryan Marciano|Love, Dance And Feel|th', 'Sunnery James & Ryan Marciano|Born Again (Babylonia)|th',
+  'Dannic|Hurt Me Now|br,el', 'Dannic|Get Over You|el', 'Dannic|Doster|br',
+  'Danny Avila|Cream|el', 'Danny Avila|LOCO|el',
+  'MOTi|Virus (How About Now)|br,*', 'MOTi|Valencia|br',
+  'Yves V|We Got That Cool|cm', 'Yves V|Echo|br', 'Yves V|Not So Bad|cm', 'Yves V|Finally|cm',
+  'Krewella|Alive|el,cm,*', 'Krewella|Live For The Night|el,ds', 'Krewella|Come & Get It|ds',
+  'Vini Vici|Great Spirit|ps,tr,*', 'Vini Vici|The Tribe|ps', 'Vini Vici|Adhana|ps',
+  'Infected Mushroom|Becoming Insane|ps,*', 'Infected Mushroom|Heavyweight|ps', 'Infected Mushroom|Bust A Move|ps',
+  'Infected Mushroom|I Wish|ps',
+  'Astrix|Deep Jungle Walk|ps,*', 'Astrix|Universo|ps', 'Astrix|Sahara|ps',
+  'Skazi|Hit \'N\' Run|ps', 'Skazi|Anarchy|ps',
+  'Blastoyz|Mandala|ps', 'Blastoyz|Parvati Valley|ps', 'Blastoyz|Indian Spirit|ps',
+  'Borgore|Decisions|ds,cm', 'Borgore|Wild Out|ds',
+  'Charlotte de Witte|Doppler|te',
+  'Charlotte de Witte|Roar|te',
+  'Amelie Lens|Falling For You|te', 'Amelie Lens|Feel It|te', 'Amelie Lens|Exhale|te',
+  'Anyma|Hypnotized|te,*', 'Anyma|Consciousness|te,*', 'Anyma|Eternity|te,*', 'Anyma|Voices In My Head|te',
+  'Anyma|Welcome To The Opera|te', 'Anyma|Syren|te', 'Anyma|Explore Your Future|te', 'Anyma|Walking With A Ghost|te',
+  'Anyma|Samsara|te', 'Anyma|Pictures Of You|te', 'Anyma|Higher Power|te', 'Anyma|Sacrifice|te',
+  'Anyma|Angel In The Dark|te', 'Anyma|Neverland (From Japan)|te', 'Anyma|Human Now|te', 'Anyma|Taratata|te',
+  'Anyma|Work|te',
+  'Tale Of Us|Monument|te', 'Tale Of Us|Another Earth|te', 'Tale Of Us|North Star|te',
+  'ARTBAT|Horizon|te', 'ARTBAT|Tabu|te', 'ARTBAT|Hollow|te', 'ARTBAT|Best Of Me|te',
+  'Adam Port|Move|te,*',
+  'Black Coffee|Drive|te,cm', 'Black Coffee|Superman|te',
+  'Argy|Aria|te,*', 'Argy|Tataki|te', 'Argy|Sierra|te', 'Argy|WIND|te', 'Argy|Papito|te',
+  'Argy|Pantheon|te', 'Argy|Melodia|te', 'Argy|Dreamstates|te', 'Argy|Faust|te', 'Argy|DONA|te', 'Argy|BOOM|te',
+  'Argy|RITMO|te', 'Argy|Running|te', 'Argy|Control|te', 'Argy|Tibet|te'
+];
+
+/* ---------- Speed levels, power-ups, ranks and badges ---------- */
+const ROUND = 10;               // songs per level for a solo player
+const LIVES = 3;                // endless: mistakes allowed
+const FULL_LIVES_BONUS = 500;   // endless: points for finishing a level with no life missing
+const PARTY_SONGS = 5;          // songs per player per level in party play
+const EXTRA_SECONDS = 8;
+/* Names and score multipliers; levels beyond the last entry keep its values. */
+const LEVELS = [
+  { name: 'Warm-up',   mult: 1 },
+  { name: 'Peak Time', mult: 1.25 },
+  { name: 'Rush',      mult: 1.5 },
+  { name: 'Frenzy',    mult: 1.75 },
+  { name: 'Lightning', mult: 2 }
+];
+const POWERS = {
+  fifty: { icon: '✂️', name: '50:50' },
+  time:  { icon: '⏱️', name: '+' + EXTRA_SECONDS + 's' },
+  swap:  { icon: '⏭️', name: 'Swap' }
+};
+const RANKS = [[0, 'Bedroom DJ'], [2000, 'Warm-up DJ'], [6000, 'Club Resident'], [15000, 'Festival Opener'], [35000, 'Headliner'], [75000, 'Mainstage Legend']];
+const AWARDS = {
+  first:    ['🎵', 'First Drop', 'Your first correct answer'],
+  streak5:  ['🔥', 'On Fire', '5 correct in a row'],
+  streak10: ['🌋', 'Unstoppable', '10 correct in a row'],
+  quick:    ['⚡', 'Lightning Ears', 'Correct within 3 seconds'],
+  perfect:  ['💎', 'Perfect Set', 'A whole 10-song level, all correct'],
+  level3:   ['🚀', 'Rush Hour', 'Reach level 3'],
+  level5:   ['👹', 'Speed Demon', 'Reach level 5'],
+  expert:   ['🧠', 'Expert Ears', 'A correct answer on Expert'],
+  points:   ['🏆', 'Big Night', '5,000 points in one game'],
+  century:  ['💯', '100 Club', '100 correct answers in total'],
+  party:    ['🎉', 'Party Starter', 'Finish a party game']
+};
+
+/* =====================================================================
+   Storage, text helpers
+   ===================================================================== */
+const Store = {
+  ok: true,
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }
+    catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { this.ok = false; return false; }
+  },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } }
+};
+
+const norm = s => String(s || '')
+  .replace(/\/\\|Λ/g, '&')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/[’‘]/g, "'").replace(/\./g, '').replace(/\s+/g, ' ').trim();
+
+const squash = s => norm(s).replace(/[^\p{L}\p{N}]+/gu, '');
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const SEP = '(?:\\s*(?:,|&|\\+|/|;|\\(|\\)|\\[|\\])\\s*|\\s+(?:feat|ft|featuring|x|vs|with|and|presents|pres)\\s+)';
+const matchersFor = aliases => aliases.map(al => {
+  const n = norm(al);
+  return {
+    n, re: new RegExp('(?:^|' + SEP + ')(' + reEsc(n) + ')(?=$|' + SEP + ')'),
+    word: new RegExp('(?:^|[^\\p{L}\\p{N}])' + reEsc(n) + '(?=$|[^\\p{L}\\p{N}])', 'u')
+  };
+});
+ARTISTS.forEach(a => { a.matchers = matchersFor(a.aliases); });
+const REMOVED = REMOVED_ROWS.map(row => ({ name: row.split(';')[0], matchers: matchersFor(row.split(';')) }));
+const BLOCKED = BLOCKED_ROWS.map(row => {
+  const [name, title] = row.split('|');
+  return { name, matchers: matchersFor([name]), core: parseTitle(title).core };
+});
+const ARTIST_BY_NAME = new Map(ARTISTS.map(a => [a.name, a]));
+
+/* Position of an artist inside a credit line, or -1. */
+function creditPos(artist, line) {
+  for (const m of artist.matchers) {
+    if (!line.includes(m.n)) continue;
+    const r = m.re.exec(line);
+    if (r) return r.index;
+  }
+  return -1;
+}
+
+/* True when a removed artist is on the record: in the artist line, or in the extra parts of the
+   title (brackets, "- … Remix", "feat. …"). The song's own name is not searched. */
+function creditsRemoved(title, artistLine) {
+  const line = norm(artistLine);
+  const extras = norm(title).split(/[()\[\]]|\s+-\s+|\s+(?:feat|ft|featuring)\s+/).slice(1);
+  if (REMOVED.some(a => creditPos(a, line) >= 0 || a.matchers.some(m => extras.some(x => m.word.test(x))))) return true;
+  const core = parseTitle(title).core;
+  return BLOCKED.some(b => b.core === core && creditPos(b, line) >= 0);
+}
+
+const VERSION_WORDS = /\b(radio|edit|original|extended|version|remaster(?:ed)?|short|single|album|club|mix|main|video|clean|explicit|anthem)\b/;
+const REMIX_WORDS = /\b(remix|rmx|vip|rework|bootleg|flip|refix|reboot|acoustic|live|stripped|piano|orchestral|reprise|demo|lo-?fi)\b/;
+
+/* Splits an iTunes title into the song itself and its remix label. */
+function parseTitle(name) {
+  let remix = '';
+  const featured = [];
+  let t = String(name).replace(/\s*[([]([^()[\]]*(?:\([^()]*\))?[^()[\]]*)[)\]]/g, (whole, inner) => {
+    const n = norm(inner);
+    if (/^(feat|ft|featuring|with)\b/.test(n)) { featured.push(n.replace(/^(feat|ft|featuring|with)\s+/, '')); return ''; }
+    if (REMIX_WORDS.test(n)) { remix = inner.trim(); return ''; }
+    if (/\b(remix|mix|edit)$/.test(n) && !VERSION_WORDS.test(n.replace(/\b(mix|edit)$/, ''))
+        && !/^(mix|edit)$/.test(n)) { remix = inner.trim(); return ''; }
+    if (VERSION_WORDS.test(n)) return '';
+    return whole;
+  });
+  t = t.replace(/\s+-\s+([^-]+)$/, (whole, tail) => {
+    const n = norm(tail);
+    if (REMIX_WORDS.test(n)) { remix = tail.trim(); return ''; }
+    return VERSION_WORDS.test(n) ? '' : whole;
+  });
+  t = t.replace(/\s+(?:feat\.?|ft\.)\s+.*$/i, m => { featured.push(norm(m).replace(/^(feat|ft)\s+/, '')); return ''; });
+  t = t.trim() || String(name);
+  const base = squash(t) || squash(name);
+  /* core ignores subtitles, so "Heroes (We Could Be)" still counts as "Heroes". */
+  const core = squash(t.replace(/\s*[([][^()[\]]*[)\]]/g, '')) || base;
+  return { title: t, base, core, remix: squash(remix), remixText: remix, featured };
+}
+
+const JUNK = /karaoke|tribute|made famous|originally performed|cover version|in the style of|lullaby|8[- ]?bit|ringtone|workout|fitness|interview|podcast|continuous|megamix|\bmixed\b|\bdj mix\b|a ?cappella|instrumental|sped[- ]?up|slowed|nightcore|\bcommentary\b|\bepisode\b|\basot ?\d|\bintro\b|\boutro\b|\bskit\b/i;
+const BAD_GENRE = /karaoke|children|comedy|spoken|classical|country|jazz|holiday|gospel|christian|opera|easy listening|new age/i;
+const ELECTRONIC = /dance|electro|house|techno|trance|dubstep|breakbeat|hardcore|jungle|drum|hardstyle|garage|bass/i;
+
+/* =====================================================================
+   Catalog: rate-limited loading, caching, de-duplication, ranking
+   ===================================================================== */
+/* Sources. Deezer's public API is primary: no key, works from a static page on phones and computers.
+   Apple's iTunes Search API is the backup on computers and tablets when Deezer cannot be reached.
+   (Apple answers iPhone browsers with a redirect to the Music app, so iPhones never use it.) */
+const IS_PHONE = /iPhone|iPod/.test(navigator.userAgent);
+const SOURCES = {
+  itunes: { name: 'iTunes', link: 'Apple Music', prefix: 'ntd1_a_' },
+  deezer: { name: 'Deezer', link: 'Deezer', prefix: 'ntd1_dz_' }
+};
+const DZ_ELECTRONIC = [106, 113];
+const CACHE_TTL = 7 * 864e5;
+const CACHE_VERSION = 2;          // bump when the way tracks are chosen changes, so saved lists reload
+const REMIX_SHARE = .2;           // share of an artist's slots reserved for remixes
+const ORIGINALS_PER_ARTIST = 3;   // extra searches for songs that only turned up as remixes
+const PREVIEW_PREFIX = 'https://audio-ssl.itunes.apple.com/itunes-assets/';
+const VIEW_PREFIX = 'https://music.apple.com/us/album/';
+const CAPS = { 1: 40, 2: 26, 3: 18 };
+
+const FAMOUS = FAMOUS_ROWS.map((row, i) => {
+  const [artist, title, g] = row.split('|');
+  const tags = g.split(',');
+  return { i, artist, title, core: parseTitle(title).core, genres: tags.filter(x => x !== '*'), anthem: tags.includes('*') };
+});
+const FAMOUS_BY_CORE = new Map();
+FAMOUS.forEach(f => { if (!FAMOUS_BY_CORE.has(f.core)) FAMOUS_BY_CORE.set(f.core, []); FAMOUS_BY_CORE.get(f.core).push(f); });
+
+const Catalog = {
+  source: !IS_PHONE && Date.now() - Store.get('ntd1_backup', 0) < 864e5 ? 'itunes' : 'deezer',
+  dzStamps: [],
+  fellBack: false,
+  dzArtists: new Map(),     // Deezer artist id -> {years: Map(albumId -> date), electronic}
+  extra: new Map(),         // track id -> details learned when a track is prepared
+  data: new Map(),          // cache key -> {t, rows}
+  tracks: [],               // de-duplicated tracks
+  queue: [],
+  status: 'idle',           // loading | waiting | error | done
+  detail: '',
+  lastError: '',
+  transport: Store.get('ntd1_transport', 'fetch'),
+  stamps: Store.get('ntd1_requests', []),
+  bad: Store.get('ntd1_bad', {}),
+  gone: new Set(Store.get('ntd1_removed', [])),   // tracks found to feature a removed artist
+  totalJobs: 0, doneJobs: 0, netFails: 0, failedJobs: [],
+  tried: Store.get('ntd1_originals', {}),   // originals already searched for
+  asked: new Set(),                         // …and those queued since the page opened
+  running: false, pausedUntil: 0, boost: [], jsonpSeq: 0,
+  creditCache: new Map(),
+  listeners: new Set(),
+  rebuildTimer: 0,
+
+  slug: s => squash(s),
+
+  init() {
+    for (const k in this.bad) if (Date.now() - this.bad[k] > 3 * 864e5) delete this.bad[k];
+    this.forgetRemoved();
+    this.loadCache();
+    /* A first visit has (almost) nothing saved yet, so the whole list is fetched while the person waits. */
+    this.firstVisit = ARTISTS.filter(a => this.data.has(this.slug(a.name))).length < ARTISTS.length / 2;
+    this.rebuild();
+    this.enqueueStale();
+    addEventListener('online', () => this.retry());
+  },
+
+  info() { return SOURCES[this.source]; },
+
+  /* Frees the saved lists of artists that are no longer in the game. */
+  forgetRemoved() {
+    for (const a of REMOVED) for (const s of Object.values(SOURCES)) Store.del(s.prefix + this.slug(a.name));
+    for (const s of Object.values(SOURCES)) Store.del(s.prefix + 'vegas');   // saved before the artist was renamed "Vegas (Brazil)"
+  },
+
+  loadCache() {
+    const keys = ARTISTS.map(a => this.slug(a.name)).concat(FAMOUS.map(f => 'f_' + this.slug(f.artist + f.title)));
+    for (const key of keys) {
+      const c = Store.get(this.info().prefix + key, null);
+      if (c && Array.isArray(c.rows)) this.data.set(key, c);
+    }
+  },
+
+  switchSource(source) {
+    if (source === this.source) return;
+    this.source = source;
+    this.asked.clear();
+    this.data.clear();
+    this.creditCache.clear();
+    this.extra.clear();
+    this.netFails = 0;
+    this.pausedUntil = 0;
+    this.loadCache();
+    this.rebuild();
+    this.enqueueStale();
+  },
+
+  onChange(fn) { this.listeners.add(fn); },
+  emit() { this.listeners.forEach(fn => fn()); },
+
+  enqueueStale(force) {
+    const now = Date.now();
+    const fresh = a => { const c = this.data.get(this.slug(a.name)); return !force && c && c.v === CACHE_VERSION && (c.s || 0) === a.since && now - c.t < CACHE_TTL; };
+    if (force) { this.tried = {}; this.asked.clear(); }
+    this.queue = [];
+    this.failedJobs = [];
+    for (const a of ARTISTS) {
+      const key = this.slug(a.name);
+      if (!fresh(a)) this.queue.push({ key, artist: a, term: a.name, limit: a.tier === 1 || a.since ? 150 : 60, order: a.priority, tries: 0 });
+    }
+    for (const a of ARTISTS) if (fresh(a)) this.queueMissingFamous(a, force);
+    this.totalJobs = this.queue.length;
+    this.doneJobs = 0;
+    this.sortQueue();
+    if (this.queue.length || this.queueOriginals()) this.run(); else { this.status = 'done'; this.emit(); }
+  },
+
+  /* Songs that are only here as remixes: look for the original release by the same artist. */
+  queueOriginals() {
+    if (this.source !== 'deezer' || !this.data.size) return false;
+    this.rebuild();
+    const now = Date.now();
+    const have = new Set();
+    for (const t of this.tracks) {
+      if (t.remix || !t.preview) continue;
+      const core = parseTitle(t.name).core;
+      t.credits.forEach(a => have.add(a.id + '|' + core));
+    }
+    const count = new Map();
+    let added = 0;
+    for (const t of this.tracks) {
+      if (!t.remix) continue;
+      const a = t.primary, p = parseTitle(t.name), id = a.id + '|' + p.core, tag = this.slug(a.name) + '|' + p.core;
+      /* Only when the artist is credited on the record itself, not merely as the remixer. */
+      if (have.has(id) || creditPos(a, norm(t.artist)) < 0 || a.matchers.some(m => (' ' + norm(p.remixText) + ' ').includes(' ' + m.n + ' '))) continue;
+      if (this.asked.has(tag) || (this.tried[tag] && now - this.tried[tag] < CACHE_TTL) || (count.get(a.id) || 0) >= ORIGINALS_PER_ARTIST) continue;
+      if (!this.data.has(this.slug(a.name)) || FAMOUS.some(f => f.artist === a.name && f.core === p.core)) continue;
+      have.add(id);
+      this.asked.add(tag);
+      count.set(a.id, (count.get(a.id) || 0) + 1);
+      this.queue.push({ key: this.slug(a.name), artist: a, original: { title: p.title, core: p.core, tag }, term: a.name + ' ' + p.title, limit: 15, order: 600 + a.priority / 1000, tries: 0 });
+      added++;
+    }
+    this.totalJobs += added;
+    this.sortQueue();
+    return added > 0;
+  },
+
+  queueMissingFamous(artist, force) {
+    const own = this.data.get(this.slug(artist.name));
+    if (!own) return;
+    const have = new Set(own.rows.filter(r => r[4]).map(r => parseTitle(r[1])).filter(p => !p.remix).map(p => p.core));
+    for (const f of FAMOUS) {
+      if (f.artist !== artist.name || have.has(f.core)) continue;
+      const key = 'f_' + this.slug(f.artist + f.title);
+      const c = this.data.get(key);
+      if (!force && c && c.v === CACHE_VERSION && (c.s || 0) === artist.since && Date.now() - c.t < CACHE_TTL) continue;
+      if (this.queue.some(j => j.key === key)) continue;
+      /* Signature searches run after the headline artists, before niche ones. */
+      this.queue.push({ key, artist, famous: f, term: f.artist + ' ' + f.title, limit: 15, order: 40.5 + f.i / 1000, tries: 0 });
+      this.totalJobs++;
+    }
+  },
+
+  sortQueue() {
+    const b = this.boost;
+    const hit = j => b.length && j.artist.genres.some(g => b.includes(g)) ? 0 : 1;
+    /* Searches for missing originals always wait until every artist list is in. */
+    this.queue.sort((x, y) => (!!x.original - !!y.original) || (hit(x) - hit(y)) || (x.tries - y.tries) || (x.order - y.order));
+  },
+
+  prioritise(genres) { this.boost = genres.filter(g => g !== 'an'); this.sortQueue(); },
+
+  refresh() {
+    this.bad = {};
+    Store.set('ntd1_bad', this.bad);
+    this.netFails = 0;
+    this.pausedUntil = 0;
+    if (this.source === 'itunes') { Store.del('ntd1_backup'); return this.switchSource('deezer'); }
+    this.enqueueStale(true);
+    this.rebuild();
+  },
+
+  retry() {
+    /* Nothing loaded from either source: start again with the primary one. */
+    if (!this.tracks.length && this.source === 'itunes') {
+      Store.del('ntd1_backup');
+      return this.switchSource('deezer');
+    }
+    this.netFails = 0;
+    this.pausedUntil = 0;
+    if (this.failedJobs.length) {
+      this.failedJobs.forEach(j => { j.tries = 0; this.queue.push(j); });
+      this.totalJobs = Math.max(this.totalJobs, this.doneJobs + this.queue.length);
+      this.failedJobs = [];
+      this.sortQueue();
+    }
+    if (this.queue.length) this.run();
+  },
+
+  /* Apple allows about 20 calls per minute: stay at 18 in any 60s window. */
+  waitTime() {
+    if (this.source === 'deezer') return this.dzWait(20);
+    const now = Date.now();
+    this.stamps = this.stamps.filter(t => now - t < 60000 && t <= now);
+    const windowWait = this.stamps.length >= 18 ? 60000 - (now - this.stamps[this.stamps.length - 18]) + 50 : 0;
+    const gap = this.stamps.length ? 350 - (now - this.stamps[this.stamps.length - 1]) : 0;
+    return Math.max(windowWait, gap, this.pausedUntil - now, 0);
+  },
+  stamp() { this.stamps.push(Date.now()); Store.set('ntd1_requests', this.stamps); },
+
+  /* Deezer allows roughly 50 calls per 5s. The loader uses 20; preparing questions may use 30. */
+  dzWait(cap) {
+    const now = Date.now();
+    this.dzStamps = this.dzStamps.filter(t => now - t < 5000 && t <= now);
+    const n = this.dzStamps.length;
+    const windowWait = n >= cap ? 5000 - (now - this.dzStamps[n - cap]) + 50 : 0;
+    const gap = n ? 100 - (now - this.dzStamps[n - 1]) : 0;
+    return Math.max(windowWait, gap, this.pausedUntil - now, 0);
+  },
+
+  async deezer(path, cap = 30) {
+    let w;
+    while ((w = this.dzWait(cap)) > 0) await new Promise(r => setTimeout(r, Math.min(w, 500)));
+    this.dzStamps.push(Date.now());
+    const json = await this.viaJsonp('https://api.deezer.com' + path + (path.includes('?') ? '&' : '?') + 'output=jsonp', 'Deezer');
+    if (!json || json.error) {
+      const quota = json && json.error && json.error.code === 4;
+      throw Object.assign(new Error(quota ? 'Deezer is rate-limiting requests' : 'Deezer sent an error'), { rateLimited: quota, api: !quota });
+    }
+    return json;
+  },
+
+  /* Deezer search, translated into the same shape as Apple's results. */
+  async searchDeezer(job) {
+    const a = job.artist;
+    const song = job.famous || job.original;
+    const q = song ? 'artist:"' + a.name + '" track:"' + song.title + '"' : a.strict ? 'artist:"' + a.name + '"' : a.name;
+    const limit = song ? 15 : a.tier === 1 || a.since ? 100 : 60;
+    const ask = text => this.deezer('/search?q=' + encodeURIComponent(text) + '&limit=' + limit, 20);
+    let reply = await ask(q);
+    /* If the precise artist:"…" form finds nothing, fall back to a plain search. */
+    if (q.startsWith('artist:') && !(reply.data || []).length) reply = await ask(job.term);
+    if (!Array.isArray(reply.data)) throw new Error('Deezer sent an unexpected reply');
+    const found = reply.data.filter(r => r && r.artist && r.album);
+    if (!song || a.since) {
+      /* Release dates live on the artist's album list; it also tells same-named artists apart. */
+      const count = new Map();
+      found.filter(r => creditPos(a, norm(r.artist.name)) >= 0).forEach(r => count.set(r.artist.id, (count.get(r.artist.id) || 0) + 1));
+      const ids = [...count.keys()].sort((x, y) => count.get(y) - count.get(x)).slice(0, a.strict ? 2 : 1);
+      for (const id of ids) {
+        if (this.dzArtists.has(id)) continue;
+        try {
+          const albums = [];
+          /* Artists with a starting year need every release date, so their whole list is read. */
+          for (let index = 0; index < (a.since ? 600 : 100); index += 100) {
+            const page = await this.deezer('/artist/' + encodeURIComponent(id) + '/albums?limit=100' + (index ? '&index=' + index : ''), 20);
+            albums.push(...(page.data || []));
+            if (!page.next) break;
+          }
+          this.dzArtists.set(id, { years: new Map(albums.map(x => [x.id, x.release_date])), /* Albums with no genre at all are given the benefit of the doubt. */
+            electronic: albums.some(x => DZ_ELECTRONIC.includes(x.genre_id)) || (albums.length > 0 && !albums.some(x => x.genre_id > 0)) });
+        } catch (e) { if (e.rateLimited || a.since) throw e; }
+      }
+    }
+    return found.sort((x, y) => (y.rank || 0) - (x.rank || 0)).map(r => {
+      const known = this.dzArtists.get(r.artist.id);
+      return {
+        kind: 'song', trackId: r.id, trackName: r.title, artistName: r.artist.name,
+        artworkUrl100: r.album.cover_big || r.album.cover_medium || '', previewUrl: r.preview ? 'dz' : '',
+        releaseDate: known ? known.years.get(r.album.id) : '', collectionName: r.album.title,
+        primaryGenreName: job.famous || (known && known.electronic) ? 'Dance' : '',
+        trackTimeMillis: (r.duration || 0) * 1000, trackViewUrl: r.link
+      };
+    });
+  },
+
+  /* A playable URL for a track. Deezer links expire, so a fresh one is requested each time. */
+  async resolve(t) {
+    if (t.preview !== 'dz') return t.preview;
+    const known = this.extra.get(t.id);
+    if (known && Date.now() - known.at < 120000) return known.url;
+    const r = await this.deezer('/track/' + encodeURIComponent(t.id));
+    const url = typeof r.preview === 'string' && /^https:\/\//.test(r.preview) ? r.preview : '';
+    const people = (r.contributors || []).map(p => norm(p.name));
+    /* Search results name only the main artist; the others are known here. */
+    if (people.some(line => REMOVED.some(a => creditPos(a, line) >= 0)) || creditsRemoved(r.title || '', [t.artist, ...(r.contributors || []).map(p => p.name)].join(' & '))) {
+      this.drop(t);
+      return '';
+    }
+    const more = ARTISTS.filter(a => people.some(line => creditPos(a, line) >= 0));
+    const year = parseInt(String(r.release_date || '').slice(0, 4), 10) || 0;
+    this.extra.set(t.id, { at: Date.now(), url, more, year });
+    this.enrich(t, more, year);
+    return url;
+  },
+
+  /* Takes a song out for good. */
+  drop(t) {
+    this.gone.add(t.id);
+    Store.set('ntd1_removed', [...this.gone].slice(-500));
+    this.tracks = this.tracks.filter(x => x.id !== t.id);
+    this.scheduleRebuild();
+  },
+
+  enrich(t, more, year) {
+    for (const a of more) if (!t.credits.includes(a)) t.credits.push(a);
+    if (year && (!t.year || year < t.year)) t.year = year;
+  },
+
+  /* A URL that can be played immediately inside a tap, or ''. */
+  readyUrl(t) {
+    if (t.preview !== 'dz') return t.preview;
+    const known = this.extra.get(t.id);
+    return known && Date.now() - known.at < 120000 ? known.url : '';
+  },
+
+
+  async run() {
+    if (this.running) return;
+    this.running = true;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      while (this.queue.length || this.queueOriginals()) {
+        let w;
+        while ((w = this.waitTime()) > 0) {
+          if (w > 1500) {
+            this.status = this.netFails ? 'error' : 'waiting';
+            this.detail = this.netFails ? this.lastError : 'Pausing ' + Math.ceil(w / 1000) + 's to respect the request limit';
+            this.emit();
+          }
+          await sleep(Math.min(w, 1000));
+        }
+        if (!this.queue.length) break;
+        const job = this.queue.shift();
+        const source = this.source;
+        if (this.status !== 'error') { this.status = 'loading'; this.detail = 'Digging for ' + job.term; this.emit(); }
+        try {
+          const results = source === 'deezer' ? await this.searchDeezer(job) : await this.search(job.term, job.limit);
+          if (source !== this.source) continue;
+          this.netFails = 0;
+          /* Remember the backup for a day, but only once it has actually answered. */
+          if (this.fellBack) { this.fellBack = false; Store.set('ntd1_backup', Date.now()); }
+          this.status = 'loading';
+          this.accept(job, results);
+          this.doneJobs++;
+        } catch (e) {
+          if (source !== this.source) continue;
+          this.lastError = e.message || 'Request failed';
+          if (e.rateLimited) {
+            this.pausedUntil = Date.now() + (source === 'deezer' ? 5000 : 60000);
+            this.queue.unshift(job);
+            continue;
+          }
+          this.netFails++;
+          job.tries++;
+          if (job.tries < 3) this.queue.push(job); else { this.failedJobs.push(job); this.doneJobs++; }
+          this.status = 'error';
+          this.detail = this.lastError;
+          if (source === 'deezer' && !IS_PHONE && this.netFails >= 3 && !this.tracks.length && navigator.onLine) {
+            this.fellBack = true;
+            this.switchSource('itunes');
+            this.status = 'loading';
+            this.detail = 'Deezer did not answer. Switching to iTunes';
+            this.emit();
+            continue;
+          }
+          if (this.netFails >= 6) {
+            this.failedJobs.push(...this.queue.splice(0));
+            break;
+          }
+          this.pausedUntil = Date.now() + Math.min(3000 * this.netFails, 15000);
+        }
+        this.emit();
+      }
+    } finally {
+      this.running = false;
+      if (!this.queue.length) {
+        this.status = this.netFails >= 6 || (this.failedJobs.length && !this.tracks.length) ? 'error' : 'done';
+        this.detail = this.status === 'error' ? this.lastError : '';
+        this.rebuild();
+      }
+    }
+  },
+
+  searchUrl(term, limit) {
+    return 'https://itunes.apple.com/search?term=' + encodeURIComponent(term) +
+      '&media=music&entity=song&country=US&limit=' + limit;
+  },
+
+  viaFetch(url) {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = setTimeout(() => ctl && ctl.abort(), 12000);
+    return fetch(url, ctl ? { signal: ctl.signal } : {}).then(res => {
+      if (res.status === 403 || res.status === 429) throw Object.assign(new Error('Apple is rate-limiting requests (HTTP ' + res.status + ')'), { rateLimited: true });
+      if (!res.ok) throw Object.assign(new Error('Apple search returned HTTP ' + res.status), { http: true });
+      return res.json();
+    }).finally(() => clearTimeout(timer));
+  },
+
+  /* JSONP is Apple's documented script-tag method; used when fetch() is blocked (CORS / file://). */
+  viaJsonp(url, who = 'Apple') {
+    return new Promise((resolve, reject) => {
+      const cb = 'ntdJsonp' + Date.now() + '_' + (this.jsonpSeq++);
+      const s = document.createElement('script');
+      const done = (fn, v) => {
+        clearTimeout(timer);
+        window[cb] = () => {};
+        s.remove();
+        fn(v);
+      };
+      const timer = setTimeout(() => done(reject, new Error(who + ' search timed out')), 12000);
+      window[cb] = data => done(resolve, data);
+      s.onerror = () => done(reject, new Error('The browser could not reach ' + new URL(url).hostname));
+      s.onload = () => setTimeout(() => { if (s.parentNode) done(reject, new Error(who + ' search sent an unreadable reply')); }, 50);
+      s.src = url + '&callback=' + cb;
+      document.head.appendChild(s);
+    });
+  },
+
+  async search(term, limit) {
+    const url = this.searchUrl(term, limit);
+    const order = this.transport === 'jsonp' ? ['jsonp', 'fetch'] : ['fetch', 'jsonp'];
+    let lastError;
+    for (let i = 0; i < order.length; i++) {
+      if (i > 0) {
+        const w = this.waitTime();
+        if (w > 5000) break;
+        if (w) await new Promise(r => setTimeout(r, w));
+      }
+      this.stamp();
+      try {
+        const json = order[i] === 'fetch' ? await this.viaFetch(url) : await this.viaJsonp(url);
+        if (!json || !Array.isArray(json.results)) throw new Error('Apple search sent an unexpected reply');
+        if (this.transport !== order[i]) { this.transport = order[i]; Store.set('ntd1_transport', order[i]); }
+        return json.results;
+      } catch (e) {
+        if (e.rateLimited) throw e;
+        lastError = e;
+      }
+    }
+    throw lastError;
+  },
+
+  /* Validate raw API results and store them compactly. */
+  accept(job, results) {
+    const artist = job.artist;
+    const rows = [];
+    const seen = new Set();
+    /* A later reissue of an older song is still an older song. */
+    const songKey = p => p.base + '|' + p.remix;
+    const tooOld = new Set(!artist.since ? [] : results.filter(r => r && r.trackName && parseInt(r.releaseDate, 10) < artist.since &&
+      creditPos(artist, norm(r.artistName)) >= 0).map(r => songKey(parseTitle(r.trackName))));
+    for (const r of results) {
+      if (!r || r.kind !== 'song' || !r.trackId || !r.trackName || !r.artistName || seen.has(r.trackId)) continue;
+      const genre = r.primaryGenreName || '';
+      if (BAD_GENRE.test(genre) || JUNK.test(r.trackName) || JUNK.test(r.artistName)) continue;
+      if (/karaoke|tribute|workout|fitness|lullaby|made famous/i.test(r.collectionName || '')) continue;
+      const ms = r.trackTimeMillis || 0;
+      if (ms && (ms < 90000 || ms > 720000)) continue;
+      const inCredit = creditPos(artist, norm(r.artistName)) >= 0;
+      const p = parseTitle(r.trackName);
+      const inTitle = creditPos(artist, norm(p.remixText).replace(/\s+(remix|rmx|edit|mix|vip|rework|bootleg|flip)\b.*$/, '')) >= 0
+        || p.featured.some(f => creditPos(artist, f) >= 0);
+      if (artist.strict) { if (!ELECTRONIC.test(genre) || !(inCredit || inTitle)) continue; }
+      else if (!inCredit && !inTitle) continue;
+      if (job.famous && p.core !== job.famous.core) continue;
+      if (creditsRemoved(r.trackName, r.artistName)) continue;
+      seen.add(r.trackId);
+      const year = r.releaseDate ? parseInt(String(r.releaseDate).slice(0, 4), 10) || 0 : 0;
+      if (artist.since && (year < artist.since || tooOld.has(songKey(p)))) continue;
+      const preview = r.previewUrl === 'dz' ? 'dz' : typeof r.previewUrl === 'string' && /^https:\/\//.test(r.previewUrl) ? r.previewUrl.replace(PREVIEW_PREFIX, '~') : '';
+      const view = typeof r.trackViewUrl === 'string' && /^https:\/\//.test(r.trackViewUrl) ? r.trackViewUrl.replace(VIEW_PREFIX, '~').replace(/&uo=\d+$/, '') : '';
+      rows.push([r.trackId, r.trackName, r.artistName, r.artworkUrl100 || '', preview, year, genre, rows.length, view]);
+    }
+    if (job.original) return this.addOriginal(job, rows);
+    let keep;
+    if (job.famous) {
+      /* The original release first, then at most two other versions. */
+      keep = rows.filter(r => !parseTitle(r[1]).remix).concat(rows.filter(r => parseTitle(r[1]).remix)).slice(0, 3).map(r => { r[7] = 0; return r; });
+    } else keep = this.choose(artist, rows);
+    const entry = { t: Date.now(), v: CACHE_VERSION, rows: keep };
+    if (artist.since) entry.s = artist.since;
+    /* Never replace good cached data with an empty reply. */
+    const old = this.data.get(job.key);
+    if (!keep.length && old && old.rows.length) { old.t = Date.now(); old.v = CACHE_VERSION; old.s = entry.s; Store.set(this.info().prefix + job.key, old); return; }
+    this.data.set(job.key, entry);
+    Store.set(this.info().prefix + job.key, entry);
+    if (!job.famous) { this.queueMissingFamous(artist); this.sortQueue(); }
+    this.scheduleRebuild();
+  },
+
+  /* Which of an artist's results to keep: signature songs, then originals, then a few remixes. */
+  choose(artist, rows) {
+    const info = new Map(rows.map(r => [r, parseTitle(r[1])]));
+    const wanted = new Set(FAMOUS.filter(f => f.artist === artist.name).map(f => f.core));
+    /* Originals of signature tracks are always kept, even if they rank low. */
+    const signature = rows.filter(r => !info.get(r).remix && wanted.has(info.get(r).core)).slice(0, 24);
+    const room = Math.max(0, CAPS[artist.tier] - signature.length);
+    const others = rows.filter(r => !signature.includes(r));
+    const originals = others.filter(r => !info.get(r).remix).sort((x, y) => !!y[4] - !!x[4]);
+    const remixes = others.filter(r => info.get(r).remix);
+    const reserved = Math.min(remixes.length, Math.ceil(room * REMIX_SHARE));
+    const first = originals.slice(0, room - reserved);
+    /* With few originals, remixes may fill more slots, but never outnumber them by much. */
+    const mixes = remixes.slice(0, Math.min(room - first.length, Math.max(reserved, first.length + signature.length)));
+    return signature.concat(first, mixes);
+  },
+
+  /* A found original joins its artist's saved list. */
+  addOriginal(job, rows) {
+    this.tried[job.original.tag] = Date.now();
+    Store.set('ntd1_originals', this.tried);
+    const found = rows.find(r => { const p = parseTitle(r[1]); return r[4] && !p.remix && p.core === job.original.core; });
+    const own = this.data.get(job.key);
+    if (!found || !own || own.rows.some(r => r[0] === found[0])) return;
+    found[7] = 8;
+    own.rows.push(found);
+    Store.set(this.info().prefix + job.key, own);
+    this.scheduleRebuild();
+  },
+
+  scheduleRebuild() {
+    clearTimeout(this.rebuildTimer);
+    this.rebuildTimer = setTimeout(() => this.rebuild(), 120);
+  },
+
+  credits(id, name, artistLine, genre, parsed) {
+    let c = this.creditCache.get(id);
+    if (c) return c;
+    const line = norm(artistLine);
+    const remixer = norm(parsed.remixText);
+    const main = [], other = [];
+    for (const a of ARTISTS) {
+      if (a.strict && !ELECTRONIC.test(genre)) continue;
+      const pos = creditPos(a, line);
+      if (pos >= 0) { main.push([pos, a]); continue; }
+      const inRemix = remixer && a.matchers.some(m => (' ' + remixer + ' ').includes(' ' + m.n + ' '));
+      if (inRemix || parsed.featured.some(f => creditPos(a, f) >= 0)) other.push(a);
+    }
+    main.sort((x, y) => x[0] - y[0]);
+    c = { main: main.map(x => x[1]), other };
+    this.creditCache.set(id, c);
+    return c;
+  },
+
+  rebuild() {
+    const byId = new Map();
+    for (const entry of this.data.values()) {
+      for (const r of entry.rows) {
+        const prev = byId.get(r[0]);
+        if (!prev) byId.set(r[0], r.slice());
+        else prev[7] = Math.min(prev[7], r[7]);
+      }
+    }
+    const groups = new Map();
+    for (const [id, name, artistLine, art, preview, year, genre, rank, view] of byId.values()) {
+      const p = parseTitle(name);
+      const c = this.credits(id, name, artistLine, genre, p);
+      if (!c.main.length && !c.other.length) continue;
+      const removed = this.gone.has(id) || creditsRemoved(name, artistLine);
+      const item = {
+        id, name, artist: artistLine, art, year, itunesGenre: genre, rank,
+        preview: preview ? preview.replace(/^~/, PREVIEW_PREFIX) : '',
+        url: view ? view.replace(/^~/, VIEW_PREFIX) : '',
+        p, main: c.main, all: c.main.concat(c.other), removed
+      };
+      const key = p.base + '|' + p.remix;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    }
+    const tracks = [];
+    for (const [key, items] of groups) {
+      /* Same title + overlapping artists = the same recording listed twice. */
+      const clusters = [];
+      for (const item of items) {
+        const ids = new Set(item.all.map(a => a.id));
+        const line = squash(item.artist);
+        const hits = clusters.filter(cl => cl.lines.has(line) || [...ids].some(i => cl.ids.has(i)));
+        let cl = hits[0];
+        if (!cl) { cl = { ids: new Set(), lines: new Set(), items: [] }; clusters.push(cl); }
+        for (const extra of hits.slice(1)) {
+          extra.items.forEach(x => cl.items.push(x));
+          extra.ids.forEach(x => cl.ids.add(x));
+          extra.lines.forEach(x => cl.lines.add(x));
+          clusters.splice(clusters.indexOf(extra), 1);
+        }
+        ids.forEach(i => cl.ids.add(i));
+        cl.lines.add(line);
+        cl.items.push(item);
+      }
+      for (const cl of clusters) {
+        /* One listing naming a removed artist is enough: it is the same recording. */
+        if (cl.items.some(x => x.removed)) continue;
+        const t = this.finish(key, cl);
+        const known = this.extra.get(t.id);
+        if (known) this.enrich(t, known.more, known.year);
+        /* Artists with a starting year: nothing older (or undated) counts as theirs. */
+        const early = t.credits.filter(a => a.since && !(t.year >= a.since));
+        if (early.includes(t.primary)) continue;
+        if (early.length) t.credits = t.credits.filter(a => !early.includes(a));
+        tracks.push(t);
+      }
+    }
+    tracks.sort((a, b) => b.fame - a.fame || a.name.localeCompare(b.name));
+    this.tracks = tracks;
+    this.emit();
+  },
+
+  finish(key, cl) {
+    const score = x => (x.preview ? 1000 : 0) + (this.bad[x.id] ? -500 : 0) + (/extended/i.test(x.name) ? -50 : 0) - x.rank;
+    const rep = cl.items.reduce((best, x) => (score(x) > score(best) ? x : best));
+    const years = cl.items.map(x => x.year).filter(Boolean);
+    const all = ARTISTS.filter(a => cl.ids.has(a.id));
+    const primary = rep.main[0] || rep.all[0];
+    const rank = Math.min(...cl.items.map(x => x.rank));
+    const year = years.length ? Math.min(...years) : 0;
+    const remix = !!rep.p.remix;
+    const famous = !remix && (FAMOUS_BY_CORE.get(rep.p.core) || []).find(f => cl.ids.has(ARTIST_BY_NAME.get(f.artist).id));
+    let genres = famous && famous.genres.length ? famous.genres.slice() : primary.genres.slice();
+    if (!famous && primary.name === 'Showtek' && year) genres = year < 2012 ? ['hs'] : ['br', 'el'];
+    const collab = rep.main.length > 1 || /feat\.|&|,| x | vs/i.test(rep.artist + ' ' + rep.name);
+    let fame;
+    if (famous) fame = 96 - Math.min(rank, 20) * .4;
+    else {
+      const tier = Math.min(...(rep.main.length ? rep.main : rep.all).map(a => a.tier));
+      fame = [0, 78, 62, 46][tier] - Math.min(rank, 40) * 1.1 - (remix ? 20 : 0) - (collab ? 2 : 0) - (year && year < 2012 ? 4 : 0);
+    }
+    const anthem = famous ? famous.anthem : (!remix && rank < 6 && primary.tier < 3 && genres.some(g => g === 'br' || g === 'pr'));
+    return {
+      key, id: rep.id, name: rep.name, title: rep.p.title, base: rep.p.base, remix, collab,
+      remixText: rep.p.remixText, artist: rep.artist, art: rep.art, preview: rep.preview, url: rep.url,
+      year, itunesGenre: rep.itunesGenre, genres, anthem, famous: !!famous,
+      primary, credits: all, fame: Math.max(1, Math.round(fame))
+    };
+  },
+
+  playable(t) { return !!t.preview && !this.bad[t.id]; },
+
+  markBad(ids) {
+    if (!ids.length) return;
+    ids.forEach(id => { this.bad[id] = Date.now(); });
+    Store.set('ntd1_bad', this.bad);
+    this.emit();
+  },
+
+  matches(t, genres, eras) {
+    if (!genres.includes('all') && !genres.some(g => g === 'an' ? t.anthem : t.genres.includes(g))) return false;
+    if (!eras.includes('all') && !eras.some(e => t.year >= ERAS[e].from && t.year <= ERAS[e].to)) return false;
+    return true;
+  },
+
+  pool(genres, eras) { return this.tracks.filter(t => this.playable(t) && this.matches(t, genres, eras)); }
+};
+
+const art = (url, px) => url ? url.replace(/\/\d+x\d+(?=(bb)?[-.])/, '/' + px + 'x' + px) : '';
+
+/* =====================================================================
+   Audio engine (HTML5 Audio). One element, one clip at a time.
+   ===================================================================== */
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+const Player = {
+  el: new Audio(),
+  state: 'idle',        // idle | starting | playing | paused | done | error
+  clip: null,           // {frac, len, start, end}
+  token: 0,
+  listener: null,
+  raf: 0, watch: 0,
+  volume: Store.get('ntd1_volume', .8),
+  volumeLocked: false,
+
+  init() {
+    const a = this.el;
+    a.preload = 'auto';
+    a.volume = .5;
+    this.volumeLocked = IS_IOS || Math.abs(a.volume - .5) > .01;   // iOS ignores software volume
+    a.volume = this.volume;
+    a.addEventListener('timeupdate', () => this.check());
+    a.addEventListener('ended', () => { if (this.state === 'playing') this.finish(); });
+    a.addEventListener('pause', () => {
+      if (this.state === 'playing' && !a.ended && a.paused) {
+        if (this.clip && a.currentTime >= this.clip.end - .08) this.finish(); else this.set('paused');
+      }
+    });
+    a.addEventListener('error', () => { if (this.state === 'playing' || this.state === 'paused') this.set('error'); });
+  },
+
+  set(state) { this.state = state; if (this.listener) this.listener(state); },
+
+  setVolume(v) { this.volume = v; this.el.volume = v; Store.set('ntd1_volume', v); },
+
+  stop() {
+    this.token++;
+    cancelAnimationFrame(this.raf);
+    clearInterval(this.watch);
+    this.state = 'idle';
+    this.clip = null;
+    try { this.el.pause(); } catch (e) { /* nothing loaded */ }
+  },
+
+  /* Loads a preview and proves it can be decoded before it is used in a question. */
+  load(url, timeout = 9000) {
+    this.stop();
+    const a = this.el, my = this.token;
+    return new Promise((resolve, reject) => {
+      let metaTimer = 0, settled = false;
+      const finish = (ok, why) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        clearTimeout(metaTimer);
+        a.removeEventListener('canplay', ready);
+        a.removeEventListener('loadedmetadata', meta);
+        a.removeEventListener('error', fail);
+        if (my !== this.token) return reject(Object.assign(new Error('superseded'), { superseded: true }));
+        if (ok && isFinite(a.duration) && a.duration < 1) return reject(new Error('empty preview'));
+        ok ? resolve({ duration: isFinite(a.duration) ? a.duration : null }) : reject(new Error(why));
+      };
+      const ready = () => finish(true);
+      const meta = () => { metaTimer = setTimeout(() => finish(true), 2500); };
+      const fail = () => finish(false, 'preview failed to load');
+      const limit = IS_IOS ? Math.min(timeout, 3500) : timeout;
+      const timer = setTimeout(() => {
+        /* iOS may defer all loading until the user taps play; verify at play time instead. */
+        if (a.readyState >= 1 || (IS_IOS && !a.error)) finish(true); else finish(false, 'preview timed out');
+      }, limit);
+      a.addEventListener('canplay', ready);
+      a.addEventListener('loadedmetadata', meta);
+      a.addEventListener('error', fail);
+      a.src = url;
+      a.load();
+    });
+  },
+
+  /* frac: 0..1 position of the clip start inside the available room. len: seconds. */
+  startClip(frac, len) {
+    this.clip = { frac, len, start: null, end: Infinity };
+    return this.begin(true);
+  },
+  resume() { return this.begin(false); },
+  extend(seconds) {
+    const c = this.clip;
+    if (!c) return;
+    c.len += seconds;
+    if (c.start !== null) c.end += seconds;
+  },
+
+  place() {
+    const a = this.el, c = this.clip;
+    if (!c) return;
+    const dur = isFinite(a.duration) && a.duration > 0 ? a.duration : null;
+    if (c.start === null) {
+      const len = dur ? Math.min(c.len, dur) : c.len;
+      c.start = dur ? c.frac * Math.max(0, dur - len - .25) : 0;
+      c.end = c.start + len;
+    }
+    try { a.currentTime = c.start; } catch (e) { /* seek unsupported: plays from the start */ }
+  },
+
+  /* Resolves 'ok', 'blocked', 'aborted' or 'failed'. Must be called from a tap/click. */
+  begin(fromStart) {
+    const a = this.el, my = ++this.token;
+    cancelAnimationFrame(this.raf);
+    clearInterval(this.watch);
+    this.state = 'starting';
+    return new Promise(resolve => {
+      let settled = false;
+      const done = result => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        a.removeEventListener('playing', ok);
+        a.removeEventListener('error', bad);
+        if (my !== this.token) return resolve('aborted');
+        if (result === 'ok') { this.set('playing'); this.monitor(); }
+        else { this.state = 'idle'; try { a.pause(); } catch (e) { /* ignore */ } if (this.listener) this.listener('idle'); }
+        resolve(result);
+      };
+      const ok = () => done('ok');
+      const bad = () => done('failed');
+      const timer = setTimeout(() => done('failed'), 9000);
+      a.addEventListener('playing', ok);
+      a.addEventListener('error', bad);
+      if (a.error) return done('failed');
+      if (fromStart) {
+        if (a.readyState >= 1) this.place();
+        else a.addEventListener('loadedmetadata', () => { if (my === this.token) this.place(); }, { once: true });
+      }
+      let p;
+      try { p = a.play(); } catch (e) { return done('failed'); }
+      if (p && p.then) p.then(() => { if (!a.paused && a.readyState >= 3) done('ok'); }, e => {
+        done(e && e.name === 'NotAllowedError' ? 'blocked' : e && e.name === 'AbortError' ? 'aborted' : 'failed');
+      });
+    });
+  },
+
+  monitor() {
+    const my = this.token;
+    const tick = () => {
+      if (my !== this.token || this.state !== 'playing') return;
+      this.check();
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+    let last = -1, stuck = 0;
+    clearInterval(this.watch);
+    this.watch = setInterval(() => {
+      if (my !== this.token || this.state !== 'playing') return clearInterval(this.watch);
+      this.check();
+      const t = this.el.currentTime;
+      stuck = Math.abs(t - last) < .01 ? stuck + 1 : 0;
+      last = t;
+      if (stuck >= 40) { this.el.pause(); this.set('error'); }   // 10s without progress
+    }, 250);
+  },
+
+  check() {
+    if (this.state === 'playing' && this.clip && this.el.currentTime >= this.clip.end - .03) this.finish();
+  },
+
+  finish() {
+    this.state = 'done';
+    cancelAnimationFrame(this.raf);
+    clearInterval(this.watch);
+    this.el.pause();
+    if (this.listener) this.listener('done');
+  },
+
+  pause() { if (this.state === 'playing') { this.state = 'paused'; this.el.pause(); if (this.listener) this.listener('paused'); } },
+
+  /* Seconds left in the current clip. */
+  remaining() {
+    const c = this.clip;
+    if (!c) return 0;
+    if (this.state === 'done') return 0;
+    if (c.start === null) return c.len;
+    return Math.max(0, Math.min(c.len, c.end - this.el.currentTime));
+  },
+  progress() { return this.clip ? 1 - this.remaining() / Math.max(.1, (this.clip.start === null ? this.clip.len : this.clip.end - this.clip.start)) : 0; }
+};
+
+/* =====================================================================
+   Levels, sound effects, badges, ranks and confetti
+   ===================================================================== */
+/* Seconds per song at a level: the starting number, one second less for each level passed. */
+function levelRules(seconds, level) {
+  const l = LEVELS[Math.min(level, LEVELS.length) - 1];
+  return { seconds: Math.max(MIN_SECONDS, seconds - (level - 1)), mult: l.mult, name: l.name };
+}
+
+/* Short synthesised interface sounds. Song audio always comes from the official previews. */
+const Sfx = {
+  ctx: null,
+  unlock() {
+    if (!Settings.sfx) return;
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      if (!this.ctx) this.ctx = new C();
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+    } catch (e) { this.ctx = null; }
+  },
+  tone(freq, at, len, type = 'triangle', vol = .5) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+    const peak = Math.max(.0001, vol * .35 * Player.volume);
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t);
+    o.stop(t + len + .02);
+  },
+  play(name) {
+    if (!Settings.sfx || !this.ctx) return;
+    try {
+      if (name === 'correct') { this.tone(660, 0, .14); this.tone(990, .09, .22); }
+      if (name === 'partial') { this.tone(520, 0, .14); this.tone(620, .1, .18); }
+      if (name === 'wrong') { this.tone(190, 0, .22, 'sawtooth', .35); this.tone(130, .14, .3, 'sawtooth', .35); }
+      if (name === 'tick') this.tone(1250, 0, .06, 'square', .25);
+      if (name === 'power') { this.tone(440, 0, .08); this.tone(880, .05, .12); }
+      if (name === 'level') [523, 659, 784, 1047].forEach((f, i) => this.tone(f, i * .1, .28));
+    } catch (e) { /* sound effects are optional */ }
+  }
+};
+
+const Awards = {
+  data: Store.get('ntd1_awards', {}),
+  unlock(id) {
+    if (this.data[id] || !AWARDS[id]) return null;
+    this.data[id] = Date.now();
+    Store.set('ntd1_awards', this.data);
+    return '🏆 Badge unlocked: ' + AWARDS[id][0] + ' ' + AWARDS[id][1];
+  },
+  reset() { this.data = {}; Store.del('ntd1_awards'); }
+};
+
+function rankFor(xp) {
+  let i = 0;
+  while (i < RANKS.length - 1 && xp >= RANKS[i + 1][0]) i++;
+  const next = RANKS[i + 1];
+  return { name: RANKS[i][1], next, progress: next ? (xp - RANKS[i][0]) / (next[0] - RANKS[i][0]) : 1 };
+}
+
+const Confetti = {
+  bits: [], raf: 0,
+  burst(count) {
+    if (Visual.still) return;
+    const w = innerWidth, h = innerHeight;
+    for (let i = 0; i < count; i++) {
+      this.bits.push({ x: w / 2 + (Math.random() - .5) * w * .5, y: h * .32, vx: (Math.random() - .5) * 11, vy: -4 - Math.random() * 9,
+        s: 4 + Math.random() * 6, a: Math.random() * 6, life: 70 + Math.random() * 50, c: ['#a855f7', '#22d3ee', '#ff2bd6', '#ffd166', '#22e58a'][i % 5] });
+    }
+    if (!this.raf) this.raf = requestAnimationFrame(() => this.frame());
+  },
+  frame() {
+    const c = $('fx'), g = Visual.size(c);
+    this.bits = this.bits.filter(b => --b.life > 0 && b.y < innerHeight + 20);
+    for (const b of this.bits) {
+      b.x += b.vx; b.y += b.vy; b.vy += .28; b.vx *= .985; b.a += .2;
+      g.save(); g.translate(b.x, b.y); g.rotate(b.a);
+      g.globalAlpha = Math.min(1, b.life / 30);
+      g.fillStyle = b.c;
+      g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+      g.restore();
+    }
+    this.raf = this.bits.length ? requestAnimationFrame(() => this.frame()) : 0;
+  }
+};
+
+/* =====================================================================
+   Question building
+   ===================================================================== */
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function weighted(list, weight) {
+  const w = list.map(weight);
+  let r = Math.random() * w.reduce((s, x) => s + x, 0);
+  for (let i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) return list[i]; }
+  return list[list.length - 1];
+}
+
+function relatedIds(artists) {
+  const out = new Set(artists.map(a => a.id));
+  for (const group of RELATED) {
+    if (!artists.some(a => group.includes(a.name))) continue;
+    group.forEach(n => { const a = ARTIST_BY_NAME.get(n); if (a) out.add(a.id); });
+  }
+  return out;
+}
+const unrelated = (a, b) => !relatedIds([a]).has(b.id);
+
+const Builder = {
+  BANDS: { easy: [68, 100, 92], medium: [48, 76, 62], hard: [22, 60, 42], expert: [0, 50, 28] },
+
+  /* Largest set (up to 4) of mutually unrelated primary artists. */
+  distinctArtists(pool) {
+    const found = [];
+    for (const t of pool) {
+      if (found.every(a => unrelated(a, t.primary))) found.push(t.primary);
+      if (found.length >= 4) break;
+    }
+    return found.length;
+  },
+
+  check(settings) {
+    const pool = Catalog.pool(settings.genres, settings.eras);
+    const titles = new Set(pool.map(t => t.base)).size;
+    const needsTitles = ['track', 'both', 'endless'].includes(settings.mode);
+    const needsArtists = ['artist', 'both', 'endless'].includes(settings.mode);
+    const artists = this.distinctArtists(pool);
+    let reason = '';
+    if (needsTitles && titles < 4) reason = 'Four different songs are needed to build the answers.';
+    else if (needsArtists && artists < 3) reason = 'Three different artists are needed to build the answers.';
+    return { pool, count: pool.length, titles, ok: !reason, reason };
+  },
+
+  candidates(pool, diff) {
+    const [lo, hi, target] = this.BANDS[diff];
+    let band = pool.filter(t => t.fame >= lo && t.fame <= hi);
+    if (band.length < 30) band = pool.slice().sort((a, b) => Math.abs(a.fame - target) - Math.abs(b.fame - target)).slice(0, 60);
+    return band;
+  },
+
+  /* Picks the next track: no repeats, no back-to-back artists, difficulty-weighted. */
+  pick(pool, session) {
+    const diff = session.diff;
+    const fresh = pool.filter(t => !session.used.has(t.base));
+    if (!fresh.length) return null;
+    let list = this.candidates(fresh, diff);
+    const unseen = list.filter(t => !session.history_ever.has(t.base));
+    if (unseen.length >= 8) list = unseen;
+    for (const depth of [4, 1, 0]) {
+      const recent = session.recent.slice(-depth || session.recent.length);
+      const blocked = depth ? relatedIds(recent) : new Set();
+      const open = list.filter(t => !blocked.has(t.primary.id));
+      if (open.length) { list = open; break; }
+      if (depth === 1) {
+        const wider = fresh.filter(t => !blocked.has(t.primary.id));
+        if (wider.length) { list = wider; break; }
+      }
+    }
+    const byArtist = new Map();
+    list.forEach(t => { if (!byArtist.has(t.primary.id)) byArtist.set(t.primary.id, []); byArtist.get(t.primary.id).push(t); });
+    const group = weighted([...byArtist.values()], g => diff === 'easy' ? [0, 4, 2, 1][g[0].primary.tier] : diff === 'medium' ? [0, 2.5, 2, 1][g[0].primary.tier] : 1);
+    return weighted(group, t => {
+      if (diff === 'easy') return t.famous ? 5 : Math.pow(t.fame / 60, 3);
+      if (diff === 'medium') return t.famous ? 1.2 : 1;
+      return 1 + (t.remix ? 2 : 0) + (t.collab ? 1 : 0) + (t.year && t.year < 2013 ? .8 : 0);
+    });
+  },
+
+  similarity(a, b) {
+    return a.genres.filter(g => b.genres.includes(g)).length * 3 + (a.genres[0] === b.genres[0] ? 2 : 0) - Math.abs(a.tier - b.tier) * 1.5;
+  },
+
+  /* Artist answers: one credited artist plus three who have nothing to do with the record. */
+  artistOptions(track, pool, session) {
+    const correct = track.primary;
+    const everyCredit = [];
+    Catalog.tracks.forEach(t => { if (t.base === track.base) everyCredit.push(...t.credits); });
+    const banned = relatedIds([...track.credits, correct, ...everyCredit]);
+    const creditText = norm(track.artist + ' | ' + track.name);
+    const present = new Map();
+    pool.forEach(t => present.set(t.primary.id, t.primary));
+    let others = [...present.values()].filter(a => !banned.has(a.id) && creditPos(a, creditText) < 0);
+    others = shuffle(others).sort((a, b) => this.similarity(correct, b) - this.similarity(correct, a));
+    /* A small genre (three artists) borrows its remaining wrong answers from the closest styles. */
+    const short = others.length < 3;
+    if (short) {
+      const styles = new Set([...present.values()].flatMap(a => a.genres));
+      const near = a => this.similarity(correct, a) + a.genres.filter(g => styles.has(g)).length * 10;
+      const outside = new Map();
+      Catalog.tracks.forEach(t => {
+        const a = t.primary;
+        if (Catalog.playable(t) && !present.has(a.id) && !banned.has(a.id) && creditPos(a, creditText) < 0) outside.set(a.id, a);
+      });
+      others = others.concat(shuffle([...outside.values()]).sort((a, b) => near(b) - near(a)));
+    }
+    if (others.length < 3) return null;
+    const tight = session.diff === 'hard' || session.diff === 'expert';
+    const window = others.slice(0, short ? 3 : tight ? 7 : 18);
+    const chosen = [];
+    for (const a of shuffle(window).concat(others)) {
+      if (chosen.length === 3) break;
+      if (!chosen.includes(a) && chosen.every(c => unrelated(c, a))) chosen.push(a);
+    }
+    if (chosen.length < 3) return null;
+    return shuffle([correct, ...chosen]).map(a => ({ label: a.name, ok: a === correct }));
+  },
+
+  titleLabel(t, plain) {
+    return t.remix && !plain ? t.title + ' (' + t.remixText + ')' : t.title;
+  },
+
+  trackOptions(track, pool, session, plain) {
+    const used = new Set([track.base]);
+    const clash = t => [...used].some(b => b === t.base || (Math.min(b.length, t.base.length) > 4 && (b.startsWith(t.base) || t.base.startsWith(b))));
+    const chosen = [];
+    const take = (list, max) => {
+      for (const t of shuffle(list)) {
+        if (chosen.length >= max) break;
+        if (!clash(t)) { chosen.push(t); used.add(t.base); }
+      }
+    };
+    const sameGenre = pool.filter(t => t.genres.some(g => track.genres.includes(g)));
+    if (session.diff === 'hard' || session.diff === 'expert') take(pool.filter(t => t.primary === track.primary), 2);
+    if (session.diff === 'easy') take(sameGenre.filter(t => t.fame >= 55), 3);
+    take(sameGenre, 3);
+    take(pool, 3);
+    if (chosen.length < 3) return null;
+    return shuffle([track, ...chosen]).map(t => ({ label: this.titleLabel(t, plain), ok: t === track }));
+  },
+
+  /* The question and its four answers for one track, or null if they cannot be made. */
+  compose(session, track, type, pool = Catalog.pool(session.genres, session.eras)) {
+    const q = { track, type, artistOpts: null, trackOpts: null };
+    if (type !== 'track') q.artistOpts = this.artistOptions(track, pool, session);
+    if (type !== 'artist') q.trackOpts = this.trackOptions(track, pool, session, type === 'both');
+    return (type !== 'track' && !q.artistOpts) || (type !== 'artist' && !q.trackOpts) ? null : q;
+  },
+
+  build(session) {
+    const pool = Catalog.pool(session.genres, session.eras);
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const track = this.pick(pool, session);
+      if (!track) return null;
+      const type = { track: 'track', artist: 'artist', both: 'both' }[session.mode]
+        || (Math.random() < .5 ? 'track' : 'artist');
+      const q = this.compose(session, track, type, pool);
+      if (q) return q;
+      session.used.add(track.base);
+    }
+    return null;
+  }
+};
+
+/* =====================================================================
+   Scoring and records
+   ===================================================================== */
+function scoreAnswer({ diff, fraction, timeFrac, streak, hintCost }) {
+  const d = DIFFS[diff];
+  const base = d.base;
+  if (fraction <= 0) return { total: 0, parts: [] };
+  const answer = Math.round(base * fraction);
+  const speed = fraction === 1 ? Math.round(base * d.speed * Math.max(0, Math.min(1, timeFrac))) : 0;
+  const streakBonus = fraction === 1 && streak > 1 ? Math.round(base * .1 * Math.min(streak - 1, 10)) : 0;
+  const floor = Math.round(base * .1);
+  const core = Math.max(floor, answer + speed - hintCost);
+  const parts = [['Answer', answer]];
+  if (speed) parts.push(['Speed', speed]);
+  if (streakBonus) parts.push(['Streak ×' + streak, streakBonus]);
+  if (hintCost) parts.push(['Hints', -hintCost]);
+  const adjust = core - (answer + speed - hintCost);
+  if (adjust) parts.push(['Minimum award', adjust]);
+  return { total: core + streakBonus, parts };
+}
+
+const Records = {
+  data: Object.assign({ best: 0, byMode: {}, games: 0, correct: 0, wrong: 0, partial: 0, longest: 0, current: 0, xp: 0, maxLevel: 1 }, Store.get('ntd1_records', {})),
+  save() { Store.set('ntd1_records', this.data); },
+  answer(result, session) {
+    const d = this.data;
+    d[result]++;
+    d.current = result === 'correct' ? d.current + 1 : 0;
+    d.longest = Math.max(d.longest, session.bestStreak);
+    this.score(session);
+  },
+  score(session) {
+    const d = this.data, key = session.mode + '_' + session.diff;
+    d.best = Math.max(d.best, session.score);
+    d.byMode[key] = Math.max(d.byMode[key] || 0, session.score);
+    this.save();
+  },
+  accuracy(d = this.data) {
+    const n = d.correct + d.wrong + d.partial;
+    return n ? Math.round(100 * (d.correct + d.partial * .5) / n) : 0;
+  },
+  reset() { this.data = { best: 0, byMode: {}, games: 0, correct: 0, wrong: 0, partial: 0, longest: 0, current: 0, xp: 0, maxLevel: 1 }; this.save(); }
+};
+
+/* =====================================================================
+   Game session
+   ===================================================================== */
+const freshPowers = () => ({ fifty: 1, time: 1, swap: 1 });
+const freshStats = () => ({ score: 0, streak: 0, bestStreak: 0, correct: 0, wrong: 0, partial: 0, mistakes: 0, powers: freshPowers() });
+
+const Game = {
+  s: null,          // session
+  q: null,          // current question
+  gen: 0,
+  ticker: 0,
+  lastTick: 0,
+  pendingBad: [],
+  everPlayed: new Set(Store.get('ntd1_heard', [])),
+
+  start(settings) {
+    const check = Builder.check(settings);
+    if (!check.ok) return false;
+    const mode = MODES[settings.mode];
+    const count = settings.mode === 'endless' ? 1 : Math.max(1, Math.min(4, settings.players || 1));
+    const party = count > 1;
+    const roundSize = party ? count * PARTY_SONGS : ROUND;
+    const seconds = !fixedSeconds(settings.diff) && SECONDS.includes(settings.seconds) ? settings.seconds : DIFFS[settings.diff].seconds;
+    this.s = Object.assign(freshStats(), {
+      mode: settings.mode, diff: settings.diff, genres: settings.genres.slice(), eras: settings.eras.slice(),
+      seconds, level: 1, party,
+      players: party ? Array.from({ length: count }, (_, i) => Object.assign(freshStats(), { name: String((settings.names || [])[i] || '').trim() || 'Player ' + (i + 1) })) : null,
+      roundSize, roundStart: 0,
+      total: mode.len === Infinity ? Infinity : Math.min(settings.length || roundSize, roundSize),
+      ready: false, done: false, news: [], stageBonus: 0,
+      log: [], used: new Set(), recent: [], history_ever: this.everPlayed,
+      prevBest: Records.data.best
+    });
+    this.pendingBad = [];
+    Player.listener = state => this.onAudio(state);
+    this.reachLevel();
+    UI.show('game');
+    this.next();
+    return true;
+  },
+
+  /* Whose numbers the current turn counts towards. */
+  turn() { const s = this.s; return s.party ? s.players[s.log.length % s.players.length] : s; },
+
+  reachLevel() {
+    const s = this.s;
+    if (s.party) return;
+    if (s.level > Records.data.maxLevel) { Records.data.maxLevel = s.level; Records.save(); }
+    if (s.level >= 3) this.award('level3');
+    if (s.level >= 5) this.award('level5');
+  },
+
+  award(id) { const text = Awards.unlock(id); if (text) this.s.news.push(text); },
+
+  refill() { const s = this.s; (s.party ? s.players : [s]).forEach(p => { p.powers = freshPowers(); }); },
+
+  remaining() {
+    const s = this.s;
+    return new Set(Catalog.pool(s.genres, s.eras).filter(t => !s.used.has(t.base)).map(t => t.base)).size;
+  },
+
+  async next() {
+    const s = this.s;
+    if (!s || s.done) return;
+    const gen = ++this.gen;
+    clearInterval(this.ticker);
+    Player.stop();
+    this.q = null;
+    if (s.mode === 'endless' && s.mistakes >= LIVES) return this.end();
+    if (s.log.length >= s.total) return this.roundOver();
+    if (s.mode === 'endless') {
+      /* Endless gets faster every 10 songs. */
+      const level = 1 + Math.floor(s.log.length / ROUND);
+      if (level > s.level) {
+        s.level = level;
+        this.refill();
+        this.reachLevel();
+        Sfx.play('level');
+        const rules = levelRules(s.seconds, level);
+        UI.toast('Level ' + level + ' · ' + rules.name + ': ' + rules.seconds + 's per song. Power-ups refilled.');
+      }
+    }
+    if (s.party && !s.ready) return UI.gate(this.turn());
+    UI.loadingQuestion();
+    let failures = 0, skipped = 0;
+    const failed = [], dead = [];
+    while (failures < 6 && skipped < 30) {
+      let q = Builder.build(s);
+      if (!q) {
+        if (failures) break;
+        return this.end('You have heard every track that matches these filters.');
+      }
+      try {
+        const url = await Catalog.resolve(q.track);
+        if (gen !== this.gen) return;
+        if (!url) { dead.push(q.track.id); s.used.add(q.track.base); skipped++; continue; }
+        /* Preparing a track can reveal more artists or its real year: re-check before asking. */
+        if (q.track.preview === 'dz') {
+          const fresh = Catalog.matches(q.track, s.genres, s.eras) && Builder.compose(s, q.track, q.type);
+          if (!fresh) { s.used.add(q.track.base); skipped++; continue; }
+          q = fresh;
+        }
+        await Player.load(url);
+      } catch (e) {
+        if (gen !== this.gen || e.superseded) return;
+        failures++;
+        failed.push(q.track);
+        if (!e.rateLimited && !/search|reach/.test(e.message)) dead.push(q.track.id);
+        s.used.add(q.track.base);
+        continue;
+      }
+      if (gen !== this.gen) return;
+      /* A success proves the connection works, so earlier failures were bad previews. */
+      Catalog.markBad(this.pendingBad.concat(dead));
+      this.pendingBad = [];
+      const rules = levelRules(s.seconds, s.level);
+      Object.assign(q, {
+        started: false, answered: false, busy: false, startedAt: 0,
+        hints: 0, hintCost: 0,
+        timeLimit: rules.seconds, bonusTime: 0, mult: rules.mult,
+        removed: { artist: new Set(), track: new Set() }, halved: false,
+        player: this.turn(),
+        pickArtist: null, pickTrack: null
+      });
+      this.q = q;
+      s.used.add(q.track.base);
+      UI.question();
+      /* Auto-play follows the first tap of a game; in party play the next person presses play. */
+      if (Settings.autoplay && !s.party && s.log.length && !document.hidden) this.startSong(q, true);
+      return;
+    }
+    /* Many failures in a row means an outage: keep the tracks and explain. */
+    failed.forEach(t => s.used.delete(t.base));
+    if (gen === this.gen) UI.outage();
+  },
+
+  /* Ten songs done: ask whether to keep going. */
+  roundOver() {
+    const s = this.s;
+    const round = s.log.slice(s.roundStart);
+    if (!s.party && round.length >= ROUND && round.every(e => e.result === 'correct')) this.award('perfect');
+    const left = this.remaining();
+    if (!left) return this.end('You have heard every track that matches these filters.');
+    Sfx.play('level');
+    UI.levelComplete(s, round, Math.min(s.roundSize, left));
+  },
+
+  continueRound() {
+    const s = this.s;
+    if (!s || s.done) return;
+    const left = this.remaining();
+    if (!left) return this.end('You have heard every track that matches these filters.');
+    s.level++;
+    s.roundStart = s.log.length;
+    s.total = s.log.length + Math.min(s.roundSize, left);
+    s.ready = false;
+    this.refill();
+    this.reachLevel();
+    UI.show('game');
+    this.next();
+  },
+
+  replaceBroken() {
+    const q = this.q;
+    if (!q || q.answered) return;
+    this.pendingBad.push(q.track.id);
+    this.q = null;
+    UI.toast('That preview would not play. Swapping in another track — this one doesn\'t count.');
+    this.next();
+  },
+
+  onAudio(state) {
+    if (state === 'error' && this.q && !this.q.answered) return this.replaceBroken();
+    UI.audioState();
+  },
+
+  /* The big play button: start the song, then pause or resume it. The clock keeps running. */
+  async toggle() {
+    const q = this.q;
+    if (!q) return;
+    if (q.answered) {
+      if (Player.state === 'playing') Player.pause();
+      else if (Player.state === 'paused') await Player.resume();
+      else await this.playFull();
+      return;
+    }
+    if (q.busy) return;
+    if (!q.started) return this.startSong(q);
+    if (Player.state === 'playing') return Player.pause();
+    if (Player.state !== 'done') return this.run(q, () => Player.resume());
+  },
+
+  /* The song plays once, for as long as the clock runs. */
+  startSong(q, quiet) { return this.run(q, () => Player.startClip(0, q.timeLimit + q.bonusTime), quiet); },
+
+  async run(q, action, quiet) {
+    q.busy = true;
+    UI.audioState();
+    const result = await action();
+    if (this.q !== q) return;
+    q.busy = false;
+    if (q.answered) return;
+    if (result === 'failed') return this.replaceBroken();
+    if (result === 'blocked' && !quiet) UI.toast('Your browser blocked the audio. Tap play once more.');
+    if (result === 'ok' && !q.started) {
+      q.started = true;
+      q.startedAt = performance.now();
+      this.lastTick = 0;
+      this.ticker = setInterval(() => this.tick(), 100);
+    }
+    UI.audioState();
+  },
+
+  async playFull() {
+    const q = this.q;
+    if (!q) return;
+    const r = await Player.startClip(0, 600);
+    if (r === 'failed' && this.q === q) UI.toast('The preview is unavailable right now.');
+    UI.audioState();
+  },
+
+  elapsed() {
+    const q = this.q;
+    return q && q.started ? ((q.answered ? q.endedAt : performance.now()) - q.startedAt) / 1000 : 0;
+  },
+  timeLeft() {
+    const q = this.q;
+    return q ? Math.max(0, q.timeLimit + q.bonusTime - this.elapsed()) : 0;
+  },
+
+  tick() {
+    if (!this.q || this.q.answered) return clearInterval(this.ticker);
+    UI.timer();
+    const left = this.timeLeft(), second = Math.ceil(left);
+    if (this.q.timeLimit > 5 && left > 0 && second <= 3 && second !== this.lastTick) { this.lastTick = second; Sfx.play('tick'); }
+    if (left <= 0) this.submit(true);
+  },
+
+  choose(group, index) {
+    const q = this.q;
+    if (!q || q.answered || !q.started || q.removed[group].has(index)) return;
+    Sfx.unlock();
+    if (group === 'artist') q.pickArtist = index; else q.pickTrack = index;
+    if (q.type === 'both') return UI.picks();
+    this.submit(false);
+  },
+
+  canUse(kind) {
+    const q = this.q;
+    if (!q || q.answered || q.player.powers[kind] <= 0) return false;
+    return !(kind === 'fifty' && (this.s.diff === 'expert' || q.halved));
+  },
+
+  power(kind) {
+    if (!this.canUse(kind)) return;
+    const q = this.q;
+    q.player.powers[kind]--;
+    Sfx.unlock();
+    Sfx.play('power');
+    if (kind === 'time') {
+      q.bonusTime += EXTRA_SECONDS;
+      this.lastTick = 0;
+      if (q.started) {
+        Player.extend(EXTRA_SECONDS);
+        if (Player.state === 'done' && !Player.el.ended) this.run(q, () => Player.resume(), true);
+      }
+      UI.timer();
+    }
+    if (kind === 'fifty') {
+      q.halved = true;
+      for (const [group, opts] of [['artist', q.artistOpts], ['track', q.trackOpts]]) {
+        if (!opts) continue;
+        shuffle(opts.map((o, i) => i).filter(i => !opts[i].ok)).slice(0, 2).forEach(i => q.removed[group].add(i));
+      }
+      if (q.removed.artist.has(q.pickArtist)) q.pickArtist = null;
+      if (q.removed.track.has(q.pickTrack)) q.pickTrack = null;
+      UI.halve();
+    }
+    if (kind === 'swap') {
+      this.q = null;
+      UI.toast('Swapped! A new track is coming — no penalty.');
+      return this.next();
+    }
+    UI.powers();
+  },
+
+  hint() {
+    const q = this.q, s = this.s;
+    if (!q || q.answered || !DIFFS[s.diff].hints || q.hints >= 4) return;
+    const t = q.track;
+    const unavailable = (q.hints === 2 && !t.year) || (q.hints === 3 && !t.art);
+    if (!unavailable) q.hintCost += Math.round(DIFFS[s.diff].base * HINT_COSTS[q.hints]);
+    q.hints++;
+    UI.hints();
+  },
+
+  submit(timedOut) {
+    const q = this.q, s = this.s;
+    if (!q || q.answered || !q.started) return;
+    q.answered = true;
+    q.endedAt = performance.now();
+    clearInterval(this.ticker);
+    Player.stop();
+    const st = q.player;
+    const pick = (opts, i) => (opts && i !== null ? opts[i] : null);
+    const a = pick(q.artistOpts, q.pickArtist), tr = pick(q.trackOpts, q.pickTrack);
+    let fraction;
+    if (q.type === 'both') fraction = (a && a.ok ? .5 : 0) + (tr && tr.ok ? .5 : 0);
+    else { const c = q.type === 'artist' ? a : tr; fraction = c && c.ok ? 1 : 0; }
+    const result = fraction === 1 ? 'correct' : fraction > 0 ? 'partial' : 'wrong';
+    st.streak = result === 'correct' ? st.streak + 1 : 0;
+    st.bestStreak = Math.max(st.bestStreak, st.streak);
+    st[result]++;
+    if (result !== 'correct') st.mistakes++;
+    const points = scoreAnswer({
+      diff: s.diff, fraction, timeFrac: timedOut ? 0 : 1 - this.elapsed() / SPEED_WINDOW, streak: st.streak,
+      hintCost: q.hintCost
+    });
+    const bonus = Math.round(points.total * (q.mult - 1));
+    if (bonus) { points.parts.push(['Level ×' + q.mult, bonus]); points.total += bonus; }
+    st.score += points.total;
+    const answers = [], truths = [];
+    if (q.artistOpts) { answers.push(a ? a.label : '—'); truths.push(q.artistOpts.find(o => o.ok).label); }
+    if (q.trackOpts) { answers.push(tr ? tr.label : '—'); truths.push(q.trackOpts.find(o => o.ok).label); }
+    s.log.push({ track: q.track, result, points: points.total, yours: answers.join(' · '), correct: truths.join(' · '), timedOut, player: s.party ? st.name : '' });
+    s.recent.push(q.track.primary);
+    s.ready = false;
+    const bonusPoints = this.stageReward();
+    this.everPlayed.add(q.track.base);
+    Store.set('ntd1_heard', [...this.everPlayed].slice(-600));
+    if (!s.party) {
+      const before = rankFor(Records.data.xp).name;
+      Records.data.xp += points.total + bonusPoints;
+      Records.answer(result, s);
+      const after = rankFor(Records.data.xp).name;
+      if (after !== before) s.news.push('⬆️ Rank up: ' + after);
+      if (result === 'correct') {
+        this.award('first');
+        if (this.elapsed() <= 3) this.award('quick');
+        if (s.diff === 'expert') this.award('expert');
+      }
+      if (s.streak >= 5) this.award('streak5');
+      if (s.streak >= 10) this.award('streak10');
+      if (s.score >= 5000) this.award('points');
+      if (Records.data.correct >= 100) this.award('century');
+    }
+    Sfx.play(result);
+    UI.reveal(result, points, timedOut);
+  },
+
+  /* Endless: every 10 songs survived wins back a life, or points when none is missing.
+     Returns the points given. */
+  stageReward() {
+    const s = this.s;
+    if (s.mode !== 'endless' || s.log.length % ROUND || s.mistakes >= LIVES) return 0;
+    if (s.mistakes > 0) {
+      s.mistakes--;
+      s.news.push('💜 Level cleared: +1 life!');
+      return 0;
+    }
+    s.score += FULL_LIVES_BONUS;
+    s.stageBonus += FULL_LIVES_BONUS;
+    s.news.push('🎁 Level cleared with full lives: +' + FULL_LIVES_BONUS + ' bonus!');
+    return FULL_LIVES_BONUS;
+  },
+
+  /* 'results', 'level' or '' — what the button after this answer leads to. */
+  over() {
+    const s = this.s;
+    if (!s) return '';
+    if (s.mode === 'endless' && s.mistakes >= LIVES) return 'results';
+    return s.log.length >= s.total ? 'level' : '';
+  },
+
+  halt() {
+    this.gen++;
+    clearInterval(this.ticker);
+    Player.stop();
+    this.q = null;
+  },
+
+  end(note) {
+    const s = this.s;
+    this.halt();
+    if (!s) return UI.show('home');
+    if (!s.log.length) { this.s = null; UI.show('home'); if (note) UI.toast(note); return; }
+    if (!s.done) {
+      s.done = true;
+      if (s.party) { if (s.log.length >= s.players.length) this.award('party'); }
+      else { Records.data.games++; Records.score(s); }
+    }
+    UI.results(s, note);
+  },
+
+  /* Leaving through the menu: count the game, then drop it. */
+  abandon() {
+    const s = this.s;
+    this.halt();
+    if (s && !s.done && !s.party && s.log.length) { Records.data.games++; Records.score(s); }
+    this.s = null;
+  },
+
+  quit() { this.end(); }
+};
+
+/* =====================================================================
+   Interface
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+const clock = s => '0:' + String(Math.ceil(s)).padStart(2, '0');
+const ICON = {
+  play: '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  spin: '<div class="spin"></div>'
+};
+const BLANK_ART = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1b0b38"/><g fill="#a855f7"><rect x="28" y="45" width="8" height="25" rx="3"/><rect x="46" y="28" width="8" height="42" rx="3"/><rect x="64" y="38" width="8" height="32" rx="3"/></g></svg>');
+const img = (url, px, cls) => '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(art(url, px) || BLANK_ART) + '" alt="Cover artwork" loading="lazy">';
+const stat = (value, label) => '<div class="stat"><b>' + esc(value) + '</b><small>' + label + '</small></div>';
+const safeLink = u => /^https:\/\//.test(u) ? u : '';
+
+/* Hard and Expert always use their own time per song; only Easy and Medium can change it. */
+const fixedSeconds = diff => diff === 'hard' || diff === 'expert';
+const saved = Store.get('ntd1_settings', {});
+const Settings = {
+  mode: 'endless',          // the only game
+  diff: DIFFS[saved.diff] ? saved.diff : 'easy',
+  genres: Array.isArray(saved.genres) && saved.genres.length && saved.genres.every(g => g === 'all' || GENRES[g]) ? saved.genres : ['all'],
+  eras: Array.isArray(saved.eras) && saved.eras.length && saved.eras.every(e => e === 'all' || ERAS[e]) ? saved.eras : ['all'],
+  /* timing 2: defaults follow the difficulty; a number saved before that is replaced once. */
+  seconds: saved.timing === 2 && !fixedSeconds(DIFFS[saved.diff] ? saved.diff : 'easy') && SECONDS.includes(saved.seconds) ? saved.seconds : DIFFS[DIFFS[saved.diff] ? saved.diff : 'easy'].seconds,
+  timing: 2,
+  players: [1, 2, 3, 4].includes(saved.players) ? saved.players : 1,
+  names: Array.isArray(saved.names) ? saved.names.slice(0, 4).map(n => String(n || '').slice(0, 14)) : [],
+  autoplay: saved.autoplay !== false,
+  sfx: saved.sfx !== false
+};
+
+const UI = {
+  screen: 'home', toastTimer: 0, libLimit: 48, libPlaying: 0, libView: 'tracks', libArtistId: null, libQueries: { tracks: '', artists: '' }, libScroll: 0, libSig: '', libDrawn: 0, canStart: false, startLength: 10,
+
+  partyOn() { return Settings.mode !== 'endless' && Settings.players > 1; },
+
+  show(name) {
+    if (this.screen === 'library' && name !== 'library') { Player.stop(); this.libPlaying = 0; }
+    this.screen = name;
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+    $('startbar').hidden = name !== 'home';
+    document.body.classList.toggle('playing', name === 'game');
+    if (name !== 'game') $('gate').hidden = true;
+    $('navHome').classList.toggle('on', name !== 'library' && name !== 'stats');
+    $('navStats').classList.toggle('on', name === 'stats');
+    $('navLibrary').classList.toggle('on', name === 'library');
+    if (name === 'home') this.home();
+    if (name === 'library') { this.libLimit = 48; this.library(); }
+    if (name === 'stats') this.stats();
+    window.scrollTo(0, 0);
+  },
+
+  toast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
+  },
+
+  /* ---------- Home ---------- */
+  home() {
+    const opt = (key, on, icon, name, desc, group) => '<button class="opt' + (on ? ' on' : '') + '" data-' + group + '="' + key + '" aria-pressed="' + on + '">' +
+      (icon ? '<span class="ico">' + icon + '</span>' : '') + '<span><b>' + name + '</b><small>' + desc + '</small></span></button>';
+    $('modeNote').textContent = MODES.endless.desc;
+    $('diffList').innerHTML = Object.entries(DIFFS).map(([k, d]) => opt(k, Settings.diff === k, '', d.name + ' · ' + d.base + ' pts', d.desc + ' · ' + d.seconds + 's', 'diff')).join('');
+    const pill = (attr, value, on, label) => '<button class="chip' + (on ? ' on' : '') + '" data-' + attr + '="' + value + '" aria-pressed="' + on + '">' + label + '</button>';
+    const fixed = fixedSeconds(Settings.diff);
+    $('secondsList').innerHTML = SECONDS.map(n => pill('sec', n, Settings.seconds === n, n + ' seconds').replace('<button', fixed ? '<button disabled' : '<button')).join('');
+    $('secondsList').classList.toggle('locked', fixed);
+    $('secondsInfo').textContent = 'The song plays while the clock runs. ' + DIFFS[Settings.diff].name + ' starts at ' + DIFFS[Settings.diff].seconds +
+      's by default. ' + (fixed ? 'Hard and Expert keep this time. You can change it on Easy or Medium. ' : '') + (this.partyOn() ? 'Each level' : 'Every ' + ROUND + ' songs') + ' it gets 1s shorter, down to ' + MIN_SECONDS + 's.';
+    const endless = Settings.mode === 'endless';
+    $('partyList').innerHTML = [1, 2, 3, 4].map(n => pill('players', n, !endless && Settings.players === n || endless && n === 1, n === 1 ? 'Solo' : n + ' players')).join('');
+    $('partyInfo').textContent = endless ? 'Endless Mode is solo only.' : this.partyOn()
+      ? 'Take turns on one device: ' + PARTY_SONGS + ' songs each per level. Party scores stay out of your personal records.' : 'Pick 2–4 to battle your friends on this device.';
+    const boxes = this.partyOn() ? Settings.players : 0;
+    if ($('nameList').children.length !== boxes) {
+      $('nameList').innerHTML = Array.from({ length: boxes }, (_, i) => '<input type="text" maxlength="14" data-name="' + i + '" placeholder="Player ' + (i + 1) + '" aria-label="Name of player ' + (i + 1) + '" value="' + esc(Settings.names[i] || '') + '">').join('');
+    }
+    $('extraList').innerHTML = pill('opt', 'autoplay', Settings.autoplay, '▶ Auto-play next song: ' + (Settings.autoplay ? 'on' : 'off')) +
+      pill('opt', 'sfx', Settings.sfx, '🔔 Sound effects: ' + (Settings.sfx ? 'on' : 'off'));
+    const xp = Records.data.xp, rank = rankFor(xp);
+    $('rankName').textContent = '🎧 ' + rank.name;
+    $('rankXp').textContent = rank.next ? fmt(xp) + ' / ' + fmt(rank.next[0]) + ' XP to ' + rank.next[1] : fmt(xp) + ' XP · top rank';
+    $('rankBar').style.width = Math.round(rank.progress * 100) + '%';
+    this.catalog();
+  },
+
+  /* ---------- My Stats ---------- */
+  stats() {
+    const got = Object.keys(AWARDS).filter(k => Awards.data[k]).length;
+    $('awardTitle').textContent = 'Badges ' + got + ' / ' + Object.keys(AWARDS).length;
+    $('awardList').innerHTML = Object.entries(AWARDS).map(([k, a]) => '<div class="badge-card' + (Awards.data[k] ? ' got' : '') + '"><span>' + a[0] + '</span><b>' + a[1] + '</b><small>' + a[2] + '</small></div>').join('');
+    const r = Records.data;
+    $('recordStats').innerHTML = stat(fmt(r.best), 'Best score') + stat(r.correct, 'Correct') + stat(r.wrong, 'Wrong') +
+      stat(Records.accuracy() + '%', 'Accuracy') + stat(r.current, 'Streak') + stat(r.longest, 'Longest');
+    const key = Settings.mode + '_' + Settings.diff;
+    $('recordModes').textContent = 'Best in ' + MODES[Settings.mode].name + ' (' + DIFFS[Settings.diff].name + '): ' + fmt(r.byMode[key] || 0) +
+      ' · ' + r.games + ' games · ' + r.partial + ' half-right · top level ' + r.maxLevel;
+  },
+
+  chips() {
+    const counts = { all: 0 };
+    for (const t of Catalog.tracks) {
+      if (!Catalog.playable(t) || !Catalog.matches(t, ['all'], Settings.eras)) continue;
+      counts.all++;
+      t.genres.forEach(g => { counts[g] = (counts[g] || 0) + 1; });
+      if (t.anthem) counts.an = (counts.an || 0) + 1;
+    }
+    const chip = (group, key, label, on, n) => '<button class="chip' + (on ? ' on' : '') + '" data-' + group + '="' + key + '" aria-pressed="' + on + '">' + label + (n === undefined ? '' : '<small>' + n + '</small>') + '</button>';
+    const g = [['all', 'All EDM']].concat(Object.entries(GENRES));
+    const html = g.map(([k, label]) => chip('genre', k, label, Settings.genres.includes(k), counts[k] || 0)).join('');
+    if (this.genreHtml !== html) $('genreList').innerHTML = this.genreHtml = html;
+    const eras = Object.entries(ERAS).map(([k, e]) => chip('era', k, e.label, Settings.eras.includes(k))).join('') + chip('era', 'all', 'All Years', Settings.eras.includes('all'));
+    if (this.eraHtml !== eras) $('eraList').innerHTML = this.eraHtml = eras;
+  },
+
+  /* Runs whenever the catalog changes. */
+  catalog() {
+    if (this.screen === 'library') return this.libraryCount();
+    if (this.screen !== 'home') return;
+    const playable = Catalog.tracks.filter(t => Catalog.playable(t));
+    const artists = new Set(playable.map(t => t.primary.id)).size;
+    $('homePlayable').textContent = fmt(playable.length);
+    $('homeArtists').textContent = artists;
+    const loading = Catalog.queue.length > 0 && Catalog.running;
+    const pct = Catalog.totalJobs ? Math.min(100, Math.round(100 * Catalog.doneJobs / Catalog.totalJobs)) : 100;
+    $('loadBar').style.width = (loading || Catalog.status === 'error' ? pct : 100) + '%';
+    $('loadText').textContent = Catalog.status === 'error' ? 'Connection problem: ' + Catalog.detail
+      : loading ? pct + '% · ' + Catalog.detail + ' (you can play while it loads)'
+        : fmt(Catalog.tracks.length) + ' tracks retrieved · ' + fmt(playable.length) + ' playable · via ' + Catalog.info().name;
+    document.querySelectorAll('.source').forEach(el => { el.textContent = Catalog.info().name; });
+    /* The "First time here?" hint is only there while a first visit is still loading. */
+    const hint = loading && Catalog.firstVisit && !UI.hintOff;
+    $('first').hidden = !hint;
+    if (!hint) { $('firstNote').hidden = true; $('firstModal').hidden = true; $('firstBtn').setAttribute('aria-expanded', 'false'); }
+    /* Pops open once by itself while almost nothing has loaded yet, so a new player knows to wait a little. */
+    if (hint && !UI.hintShown && playable.length <= 10) {
+      UI.hintShown = true; $('firstModal').hidden = false;
+    }
+    this.netHelp(playable.length);
+    this.chips();
+    this.matchInfo(loading);
+  },
+
+  netHelp(playable) {
+    const el = $('netHelp');
+    const broken = Catalog.status === 'error';
+    el.hidden = !broken;
+    if (!broken) { this.helpHtml = ''; return; }
+    const html = (playable
+      ? '<b>Showing your saved catalog.</b><p class="muted">New searches are failing. You need a connection to hear previews.</p>'
+      : '<b>The game could not reach the music services.</b><p class="muted">No tracks can be shown until Apple or Deezer responds. Nothing is faked in the meantime.</p>') +
+      '<ul><li>A file preview inside an app usually blocks internet access: open the game from a website or in a browser.</li><li>Check your internet connection.</li>' +
+      '<li>Allow itunes.apple.com and api.deezer.com in any ad blocker, privacy extension, firewall or VPN.</li><li>Wait a minute and retry.</li></ul>' +
+      '<div class="row"><button class="btn btn-main" data-act="retry">RETRY</button><button class="btn" data-act="check">Run system check</button></div>';
+    if (this.helpHtml !== html) el.innerHTML = this.helpHtml = html;
+  },
+
+  matchInfo(loading) {
+    const check = Builder.check(Settings);
+    const mode = MODES[Settings.mode];
+    const goal = this.partyOn() ? Settings.players * PARTY_SONGS : ROUND;
+    const warming = loading && new Set(check.pool.map(t => t.primary.id)).size < 3;
+    this.canStart = check.ok && !warming;
+    this.startLength = Math.min(goal, check.titles);
+    $('pickInfo').textContent = DIFFS[Settings.diff].name + ' · ' + Settings.seconds + 's' + (this.partyOn() ? ' · ' + Settings.players + 'P' : '');
+    $('matchInfo').textContent = warming ? 'Warming up the decks… ' + check.count + ' matching tracks so far'
+      : fmt(check.count) + ' playable tracks match';
+    const label = !this.canStart ? (loading ? 'LOADING…' : 'NOT ENOUGH')
+      : check.titles < goal ? 'PLAY ' + check.titles + ' ONLY' : 'START GAME';
+    for (const id of ['startBtn', 'startHero']) { $(id).disabled = !this.canStart; }
+    $('startBtn').textContent = label;
+    $('startHero').textContent = this.canStart ? '▶ ' + label : label;
+
+    const note = $('filterNote');
+    const short = !check.ok || check.titles < goal;
+    const filtered = !Settings.genres.includes('all') || !Settings.eras.includes('all');
+    note.hidden = !(short && (Catalog.tracks.length || !loading));
+    if (note.hidden) { this.noteHtml = ''; return; }
+    note.className = 'card warn';
+    const html = '<b>' + (check.ok ? 'Only ' + check.titles + ' different songs match these filters.' : 'Not enough tracks match these filters.') + '</b>' +
+      '<p class="muted" style="margin:6px 0 12px">' + esc(check.reason || 'The round will be shorter than usual.') +
+      (loading ? ' The catalog is still loading, with your chosen genres moved to the front of the queue.' : '') + '</p><div class="row">' +
+      (!Settings.genres.includes('all') ? '<button class="btn" data-act="allGenres">Use All EDM</button>' : '') +
+      (!Settings.eras.includes('all') ? '<button class="btn" data-act="allEras">Use All Years</button>' : '') +
+      (!filtered ? '<button class="btn" data-act="retry">Retry loading</button>' : '') + '</div>';
+    if (this.noteHtml !== html) note.innerHTML = this.noteHtml = html;
+  },
+
+  toggleFilter(list, key) {
+    if (key === 'all') return ['all'];
+    const next = list.filter(x => x !== 'all');
+    const i = next.indexOf(key);
+    if (i >= 0) next.splice(i, 1); else next.push(key);
+    return next.length ? next : ['all'];
+  },
+
+  saveSettings() { Store.set('ntd1_settings', Settings); },
+
+  startGame() {
+    if (!this.canStart) return this.toast('Not enough playable tracks yet for these settings.');
+    Sfx.unlock();
+    if (!Game.start(Object.assign({}, Settings, { length: this.startLength }))) this.toast('Not enough tracks match. Expand your filters.');
+  },
+
+  /* ---------- Game ---------- */
+  hud() {
+    const s = Game.s;
+    if (!s) return;
+    const answered = Game.q && Game.q.answered;
+    const inRound = Math.max(1, s.log.length - s.roundStart + (answered ? 0 : 1));
+    const tag = 'Level ' + s.level + ' · Song ';
+    $('qnum').innerHTML = s.mode === 'endless'
+      ? tag + (s.log.length + (answered ? 0 : 1)) + '<br><span aria-label="' + (LIVES - s.mistakes) + ' lives left">' + '💜'.repeat(Math.max(0, LIVES - s.mistakes)) + '🖤'.repeat(Math.min(LIVES, s.mistakes)) + '</span>'
+      : tag + Math.min(inRound, s.total - s.roundStart) + ' / ' + (s.total - s.roundStart);
+    const who = Game.q ? Game.q.player : Game.turn();
+    $('hudScore').textContent = fmt(who.score);
+    $('hudStats').classList.toggle('party', s.party);
+    if (s.party) {
+      $('hudStats').innerHTML = s.players.map(p => '<div class="stat' + (p === who ? ' turn' : '') + '"><b>' + fmt(p.score) + '</b><small>' + esc(p.name) + (p.streak > 1 ? ' 🔥' + p.streak : '') + '</small></div>').join('');
+      return;
+    }
+    const seen = s.log.length;
+    $('hudStats').innerHTML = stat((s.streak >= 3 ? '🔥' : '') + s.streak, 'Streak') + stat(s.bestStreak, 'Longest') + stat(s.correct, 'Correct') + stat(s.wrong, 'Wrong') +
+      stat((seen ? Math.round(100 * (s.correct + s.partial * .5) / seen) : 0) + '%', 'Accuracy') + stat(fmt(Records.data.best), 'Best');
+  },
+
+  /* Party play: hide everything until the next player has the device. */
+  gate(player) {
+    this.hud();
+    for (const id of ['stage', 'reveal', 'hintPanel', 'lockBtn', 'outage']) $(id).hidden = true;
+    $('answers').innerHTML = '';
+    $('prompt').textContent = '';
+    $('gate').hidden = false;
+    $('gateName').textContent = '📱 ' + player.name + ', you\'re up!';
+    window.scrollTo(0, 0);
+  },
+
+  powers() {
+    const q = Game.q;
+    if (!q) return;
+    $('powerRow').innerHTML = Object.entries(POWERS).map(([k, p]) => '<button class="btn" data-power="' + k + '"' + (Game.canUse(k) ? '' : ' disabled') + '>' +
+      p.icon + ' ' + p.name + ' <small>' + q.player.powers[k] + '</small></button>').join('');
+  },
+
+  halve() {
+    const q = Game.q;
+    document.querySelectorAll('.ans').forEach(b => {
+      if (!q.removed[b.dataset.group].has(+b.dataset.i)) return;
+      b.classList.add('gone');
+      b.classList.remove('picked');
+      b.disabled = true;
+    });
+    if (q.type === 'both') this.picks();
+  },
+
+  loadingQuestion() {
+    this.hud();
+    $('stage').hidden = false;
+    for (const id of ['reveal', 'hintPanel', 'lockBtn', 'outage', 'gate']) $(id).hidden = true;
+    $('powerRow').innerHTML = '';
+    $('answers').innerHTML = '';
+    $('prompt').textContent = '';
+    $('status').textContent = 'Cueing up a preview…';
+    $('playBtn').innerHTML = ICON.spin;
+    $('playBtn').disabled = true;
+    $('hintBtn').disabled = true;
+    $('timerText').textContent = '';
+    $('timerFill').style.width = '100%';
+    $('timer').classList.remove('low');
+    Visual.seed();
+    window.scrollTo(0, 0);
+  },
+
+  question() {
+    const q = Game.q, s = Game.s;
+    this.hud();
+    const prompts = { track: 'Which track is this?', artist: 'Which of these artists is on this record?', both: 'Name the artist AND the track' };
+    $('prompt').textContent = (s.party ? q.player.name + ': ' : '') + prompts[q.type];
+    const group = (kind, title, opts) => '<div class="group">' + (q.type === 'both' ? '<h3>' + title + '</h3>' : '') + '<div class="answers">' +
+      opts.map((o, i) => '<button class="ans" data-group="' + kind + '" data-i="' + i + '" style="animation-delay:' + i * 45 + 'ms" disabled><span>' +
+        (kind === 'track' && q.type === 'both' ? 'ABCD'[i] : i + 1) + '</span>' + esc(o.label) + '</button>').join('') + '</div></div>';
+    $('answers').className = 'groups' + (q.type === 'both' ? ' two' : '');
+    $('answers').innerHTML = (q.artistOpts ? group('artist', 'Artist', q.artistOpts) : '') + (q.trackOpts ? group('track', 'Track', q.trackOpts) : '');
+    $('lockBtn').hidden = q.type !== 'both';
+    $('lockBtn').disabled = true;
+    this.hints();
+    this.powers();
+    this.audioState();
+    this.timer();
+  },
+
+  audioState() {
+    const q = Game.q;
+    const btn = $('playBtn');
+    if (!q) return;
+    const st = Player.state;
+    const busy = q.busy || st === 'starting';
+    btn.disabled = busy || (!q.answered && st === 'done');
+    btn.innerHTML = busy ? ICON.spin : st === 'playing' ? ICON.pause : ICON.play;
+    btn.setAttribute('aria-label', st === 'playing' ? 'Pause' : 'Play song');
+    if (q.answered) return;
+    $('status').textContent = busy ? 'Loading audio…'
+      : !q.started ? 'Press play — you have ' + (q.timeLimit + q.bonusTime) + ' seconds'
+        : st === 'playing' ? 'Now playing — lock in your answer'
+          : st === 'paused' ? 'Paused — the clock is still running'
+            : st === 'done' ? 'Song finished — make your call' : 'Tap play to keep listening';
+    document.querySelectorAll('.ans').forEach(b => { b.disabled = !q.started || b.classList.contains('gone'); });
+  },
+
+  timer() {
+    const q = Game.q;
+    if (!q) return;
+    const left = Game.timeLeft();
+    const total = q.timeLimit + q.bonusTime;
+    $('timerFill').style.width = (100 * left / total) + '%';
+    $('timer').classList.toggle('low', q.started && left <= Math.min(5, total / 3));
+    $('timerText').textContent = q.started ? 'Time remaining: ' + clock(left) : 'Time for this song: ' + clock(left) + ' (starts with the music)';
+  },
+
+  picks() {
+    const q = Game.q;
+    document.querySelectorAll('.ans').forEach(b => b.classList.toggle('picked', +b.dataset.i === (b.dataset.group === 'artist' ? q.pickArtist : q.pickTrack)));
+    $('lockBtn').disabled = q.pickArtist === null || q.pickTrack === null;
+  },
+
+  hints() {
+    const q = Game.q, s = Game.s;
+    if (!q) return;
+    const d = DIFFS[s.diff], t = q.track;
+    const btn = $('hintBtn');
+    btn.disabled = !d.hints || q.hints >= 4 || q.answered;
+    btn.textContent = !d.hints ? 'No hints on Expert' : q.hints >= 4 ? 'All hints used'
+      : (q.hints === 2 && !t.year) || (q.hints === 3 && !t.art) ? '💡 Hint ' + (q.hints + 1) + '/4 (free)'
+        : '💡 Hint ' + (q.hints + 1) + '/4 (−' + Math.round(d.base * HINT_COSTS[q.hints]) + ')';
+    const words = t.title.replace(/\([^)]*\)/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length || 1;
+    const lines = [
+      '<div>1 · The artist starts with “' + esc(Array.from(t.primary.name)[0]) + '”</div>',
+      '<div>2 · The track name has ' + words + (words === 1 ? ' word' : ' words') + '</div>',
+      '<div>3 · ' + (t.year ? 'Released in ' + t.year : 'Release year not available (no charge)') + '</div>',
+      '<div>4 · ' + (t.art ? 'Partly hidden artwork<div class="art-hint">' + img(t.art, 100) + '</div>' : 'No artwork available (no charge)') + '</div>'
+    ];
+    $('hintPanel').hidden = !q.hints || q.answered;
+    $('hintPanel').innerHTML = lines.slice(0, q.hints).join('');
+  },
+
+  reveal(result, points, timedOut) {
+    const q = Game.q, s = Game.s, t = q.track;
+    this.hud();
+    document.querySelectorAll('.ans').forEach(b => {
+      const opts = b.dataset.group === 'artist' ? q.artistOpts : q.trackOpts;
+      const picked = +b.dataset.i === (b.dataset.group === 'artist' ? q.pickArtist : q.pickTrack);
+      b.disabled = true;
+      b.classList.remove('picked');
+      if (opts[+b.dataset.i].ok) b.classList.add('correct'); else if (picked) b.classList.add('wrong');
+    });
+    $('lockBtn').hidden = true;
+    $('hintPanel').hidden = true;
+    $('stage').hidden = true;
+    const st = q.player;
+    const say = {
+      correct: ['Massive! 🔥', 'Hands up! 🙌', 'You know your anthems!', 'Straight to the mainstage!'],
+      partial: ['Half the drop! One of two.', 'So close — one right.'],
+      wrong: ['Train-wreck mix!', 'Not this one.', 'The crowd goes quiet…', 'Missed the drop.']
+    }[result];
+    const link = safeLink(t.url);
+    const after = Game.over();
+    const fire = result === 'correct' && st.streak >= 3 ? '<div class="fire">🔥 ' + (st.streak >= 10 ? 'UNSTOPPABLE' : st.streak >= 5 ? 'ON FIRE' : 'HEATING UP') + ' ×' + st.streak + '</div>' : '';
+    const news = s.news.splice(0).map(n => '<div class="news">' + esc(n) + '</div>').join('');
+    $('reveal').hidden = false;
+    $('reveal').className = 'card reveal ' + result;
+    $('reveal').innerHTML = '<div class="verdict ' + result + '">' + (s.party ? esc(st.name) + ': ' : '') + (timedOut && result !== 'partial' ? 'Time\'s up!' : say[rnd(say.length)]) + '</div>' + fire + news +
+      '<div class="reveal-body">' + img(t.art, 600, 'cover') + '<div><h4>' + esc(t.name) + '</h4><div class="who">' + esc(t.artist) + '</div>' +
+      '<div class="muted">' + (t.year || 'Year unknown') + ' · ' + esc(t.genres.map(g => GENRES[g]).join(', ')) + '</div></div></div>' +
+      '<div class="points"><span class="pill total">+' + points.total + ' pts</span>' + points.parts.map(p => '<span class="pill">' + p[0] + ' ' + (p[1] > 0 ? '+' : '') + p[1] + '</span>').join('') + '</div>' +
+      '<div class="row"><button class="btn btn-main" id="nextBtn">' + (after === 'results' ? 'SEE RESULTS' : after === 'level' ? 'LEVEL COMPLETE ▶' : 'NEXT TRACK ▶') + '</button>' +
+      '<button class="btn" id="fullBtn">♫ Hear the full preview</button>' +
+      (link ? '<a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">' + Catalog.info().link + ' ↗</a>' : '') + '</div>' +
+      '<div class="credit">Preview provided courtesy of ' + Catalog.info().name + '</div>';
+    $('nextBtn').onclick = () => { Sfx.unlock(); Game.next(); };
+    if (result === 'correct') Confetti.burst(st.streak >= 5 ? 110 : st.streak >= 3 ? 70 : 36);
+    $('fullBtn').onclick = () => { if (Player.state === 'playing') Player.pause(); else Game.playFull(); };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('nextBtn').focus({ preventScroll: true });
+  },
+
+  outage() {
+    $('stage').hidden = true;
+    $('outage').hidden = false;
+  },
+
+  standings(s) {
+    return '<div class="card"><h2>Scoreboard</h2>' + s.players.slice().sort((a, b) => b.score - a.score || b.correct - a.correct).map((p, i) =>
+      '<div class="rankline"><span>' + (['🥇', '🥈', '🥉'][i] || '4️⃣') + '</span><div><b>' + esc(p.name) + '</b><small>' + p.correct + ' correct · best streak ' + p.bestStreak + '</small></div><strong>' + fmt(p.score) + '</strong></div>').join('') + '</div>';
+  },
+
+  levelComplete(s, round, nextCount) {
+    const right = round.filter(e => e.result === 'correct').length;
+    const gained = round.reduce((a, e) => a + e.points, 0);
+    const next = s.level + 1;
+    const rules = levelRules(s.seconds, next);
+    const floor = rules.seconds === levelRules(s.seconds, s.level).seconds;
+    const news = s.news.splice(0).map(n => '<div class="news">' + esc(n) + '</div>').join('');
+    $('screen-level').innerHTML = '<div class="final"><h2>' + esc(levelRules(s.seconds, s.level).name) + '</h2><div class="levelbig">LEVEL ' + s.level + '<br>CLEARED</div>' +
+      '<p><b>' + right + ' of ' + round.length + ' correct · +' + fmt(gained) + ' points</b></p>' +
+      (s.party ? '' : '<p class="muted">Total score: ' + fmt(s.score) + '</p>') + news + '</div>' +
+      (s.party ? this.standings(s) : '') +
+      '<div class="card ask"><h3>Want more songs?</h3>' +
+      '<button class="btn btn-main" id="levelUp">YES — LEVEL ' + next + ' 🚀</button>' +
+      '<p class="muted">' + nextCount + ' more songs · ' + rules.seconds + 's per song' + (floor ? ' (the minimum)' : '') + ' · points ×' + rules.mult + ' · power-ups refilled</p>' +
+      '<button class="btn" id="levelStop">That\'s it — show my results</button></div>';
+    $('levelUp').onclick = () => { Sfx.unlock(); Game.continueRound(); };
+    $('levelStop').onclick = () => Game.end();
+    this.show('level');
+    Confetti.burst(90);
+  },
+
+  results(s, note) {
+    const n = s.log.length;
+    const correct = s.log.filter(e => e.result === 'correct').length, partial = s.log.filter(e => e.result === 'partial').length;
+    const acc = n ? Math.round(100 * (correct + partial * .5) / n) : 0;
+    const rating = n < 3 ? 'Quick soundcheck' : acc >= 90 ? '👑 Mainstage Legend' : acc >= 75 ? '🔥 Festival Headliner' : acc >= 55 ? '🎧 Peak-Time DJ' : acc >= 35 ? '🎚️ Warm-up Act' : '🎟️ Still in the Queue';
+    const record = !s.party && s.score > s.prevBest;
+    const words = { correct: 'Correct', partial: 'Half', wrong: 'Wrong' };
+    const best = s.party ? Math.max(...s.players.map(p => p.score)) : 0;
+    const winners = s.party ? s.players.filter(p => p.score === best) : [];
+    const title = s.party ? (winners.length > 1 ? 'It\'s a tie!' : '🏆 ' + winners[0].name + ' wins!') : '';
+    const news = s.news.splice(0).map(x => '<div class="news">' + esc(x) + '</div>').join('');
+    $('screen-results').innerHTML = '<div class="final"><h2>' + esc(MODES[s.mode].name) + ' · ' + DIFFS[s.diff].name + ' · reached level ' + s.level + '</h2>' +
+      (s.party ? '<div class="levelbig">' + esc(title) + '</div>' : '<div class="big">' + fmt(s.score) + '</div><div class="rating">' + rating + '</div>' +
+        (record ? '<p><b>✨ New personal best!</b></p>' : '<p class="muted">Personal best: ' + fmt(Records.data.best) + '</p>')) +
+      (s.stageBonus ? '<p class="muted">Includes +' + fmt(s.stageBonus) + ' level bonus</p>' : '') +
+      (note ? '<p class="muted">' + esc(note) + '</p>' : '') + news + '</div>' +
+      (s.party ? this.standings(s) : '<div class="stats five">' + stat(acc + '%', 'Accuracy') + stat(s.correct, 'Correct') + stat(s.wrong, 'Incorrect') + stat(s.partial, 'Half right') + stat(s.bestStreak, 'Best streak') + '</div>') +
+      '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-main btn-start" id="againBtn">PLAY AGAIN</button><button class="btn" id="shareBtn">📣 Share</button><button class="btn" data-nav="home">Change settings</button></div>' +
+      '<div class="card"><h2>Setlist</h2>' + s.log.map(e => '<div class="line">' + img(e.track.art, 120) + '<div><b>' + esc(e.track.name) + '</b><small>' + esc(e.track.artist) + '</small>' +
+        '<small>' + (e.player ? esc(e.player) : 'You') + ': ' + esc(e.timedOut && e.result === 'wrong' ? e.yours + ' (time ran out)' : e.yours) + '</small><small>Answer: ' + esc(e.correct) + '</small></div>' +
+        '<div class="mark ' + e.result + '">' + words[e.result] + '<br>+' + e.points + '</div></div>').join('') + '</div>';
+    $('againBtn').onclick = () => {
+      Sfx.unlock();
+      const again = { mode: s.mode, diff: s.diff, genres: s.genres, eras: s.eras, seconds: s.seconds,
+        players: s.party ? s.players.length : 1, names: s.party ? s.players.map(p => p.name) : [] };
+      again.length = Math.min(s.roundSize, Builder.check(again).titles);
+      if (!Game.start(again)) { this.toast('Not enough tracks for those settings now.'); this.show('home'); }
+    };
+    $('shareBtn').onclick = () => this.share(s, correct, n, title);
+    this.show('results');
+    if (record || s.party) Confetti.burst(140);
+  },
+
+  share(s, correct, n, title) {
+    let text = s.party ? 'NAME THE TRACK party: ' + title + ' ' + s.players.map(p => p.name + ' ' + fmt(p.score)).join(' · ')
+      : 'I scored ' + fmt(s.score) + ' in NAME THE TRACK 🎧 ' + correct + '/' + n + ' correct, level ' + s.level + ' (' + DIFFS[s.diff].name + '). Can you beat it?';
+    if (/^https?:$/.test(location.protocol)) text += ' ' + location.href;
+    const copy = () => {
+      if (!navigator.clipboard) return this.toast(text);
+      navigator.clipboard.writeText(text).then(() => this.toast('Result copied. Paste it anywhere.'), () => this.toast(text));
+    };
+    if (navigator.share) navigator.share({ text }).catch(e => { if (e.name !== 'AbortError') copy(); });
+    else copy();
+  },
+
+  /* ---------- Library ---------- */
+  libraryTracks() {
+    const genre = $('libGenre').value, era = $('libEra').value, only = $('libPlayable').checked;
+    return Catalog.tracks.filter(t => (!only || Catalog.playable(t)) && Catalog.matches(t, [genre], [era]));
+  },
+
+  libraryWords() { return norm($('libSearch').value).split(' ').filter(Boolean); },
+
+  libraryList() {
+    const words = this.libraryWords(), sort = $('libSort').value, id = this.libArtistId;
+    const list = this.libraryTracks().filter(t => (id === null || t.credits.some(a => a.id === id)) &&
+      words.every(w => norm(t.name + ' ' + t.artist).includes(w)));
+    if (sort === 'artist') list.sort((a, b) => a.artist.localeCompare(b.artist) || a.name.localeCompare(b.name));
+    if (sort === 'title') list.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'year') list.sort((a, b) => b.year - a.year);
+    return list;
+  },
+
+  /* Every artist with at least one track under the current filters. The picture is one of their covers. */
+  libraryArtists() {
+    const found = new Map();
+    for (const t of this.libraryTracks()) {
+      for (const a of t.credits) {
+        let e = found.get(a.id);
+        if (!e) found.set(a.id, e = { artist: a, count: 0, art: '', own: false });
+        e.count++;
+        if (t.art && (!e.art || !e.own && t.primary === a)) { e.art = t.art; e.own = t.primary === a; }
+      }
+    }
+    const words = this.libraryWords(), sort = $('libArtistSort').value;
+    const name = (a, b) => a.artist.name.localeCompare(b.artist.name);
+    return [...found.values()].filter(e => words.every(w => norm(e.artist.aliases.join(' ')).includes(w)))
+      .sort(sort === 'count' ? (a, b) => b.count - a.count || name(a, b)
+        : sort === 'fame' ? (a, b) => a.artist.tier - b.artist.tier || a.artist.priority - b.artist.priority : name);
+  },
+
+  artistSignature(list) { return list.map(e => e.artist.id + ':' + e.count).join(); },
+
+  /* Switch between all tracks, the artist list, and one artist's tracks. */
+  libraryGo(view, artistId = null) {
+    const search = $('libSearch'), back = view === 'artists' && this.libArtistId !== null;
+    if (this.libArtistId === null) {
+      this.libQueries[this.libView] = search.value;
+      if (this.libView === 'artists') this.libScroll = window.scrollY;
+    }
+    else if (view === 'tracks' && artistId === null) this.libQueries.tracks = '';   // "All tracks" means all of them
+    Player.stop();
+    this.libPlaying = 0;
+    this.libView = view;
+    this.libArtistId = artistId;
+    this.libLimit = 48;
+    search.value = artistId === null ? this.libQueries[view] : '';
+    this.library();
+    window.scrollTo(0, back ? this.libScroll : 0);
+  },
+
+  libraryCount(shown) {
+    document.querySelectorAll('.source').forEach(el => { el.textContent = Catalog.info().name; });
+    const total = Catalog.tracks.length, playable = Catalog.tracks.filter(t => Catalog.playable(t)).length;
+    const artists = this.libView === 'artists', loading = Catalog.running && Catalog.queue.length > 0;
+    if (shown !== undefined) this.libShown = shown;
+    $('libCount').textContent = (artists ? fmt(this.libShown || 0) + ' artists · ' : '') + fmt(total) + ' retrieved · ' + fmt(playable) + ' playable' +
+      (artists ? '' : ' · ' + fmt(this.libShown || 0) + ' shown') + (loading ? ' · still loading' : '');
+    if (shown !== undefined) return;
+    /* Redraw while the first results arrive, without disturbing someone browsing.
+       The artist list also catches up now and then until loading is over. */
+    if (artists) {
+      if ((!loading || Date.now() - this.libDrawn > 4000) && this.artistSignature(this.libraryArtists()) !== this.libSig) this.library();
+    } else if (!$('libGrid').querySelector('.tile') && total) this.library();
+  },
+
+  library() {
+    const artists = this.libView === 'artists', id = this.libArtistId;
+    for (const [tab, on] of [['libTabTracks', !artists], ['libTabArtists', artists]]) {
+      $(tab).classList.toggle('on', on);
+      $(tab).setAttribute('aria-pressed', on);
+    }
+    $('libSort').hidden = artists;
+    $('libArtistSort').hidden = !artists;
+    $('libSearch').placeholder = artists ? 'Search artist' : id !== null ? 'Search these tracks' : 'Search track or artist';
+    $('libGrid').classList.toggle('artists', artists);
+    const list = artists ? this.libraryArtists() : this.libraryList();
+    this.libraryCount(list.length);
+    this.libraryBanner(list.length);
+    const none = text => '<p class="muted">' + (Catalog.tracks.length ? text : 'No tracks retrieved yet.') + '</p>';
+    if (artists) {
+      this.libSig = this.artistSignature(list);
+      this.libDrawn = Date.now();
+      $('libGrid').innerHTML = list.map(e => '<button class="artist-card" data-libartist="' + e.artist.id + '">' + img(e.art, 200) +
+        '<b>' + esc(e.artist.name) + '</b><small>' + e.count + (e.count === 1 ? ' track' : ' tracks') + '</small></button>').join('') || none('No artists match your search.');
+      $('libMore').hidden = true;
+      return;
+    }
+    $('libGrid').innerHTML = list.slice(0, this.libLimit).map(t => {
+      const ok = Catalog.playable(t), link = safeLink(t.url);
+      return '<article class="tile"><div class="pic">' + img(t.art, 300) + (ok ? '<button class="pv" data-preview="' + t.id + '" aria-label="Play preview">' + (this.libPlaying === t.id ? '■' : '▶') + '</button>' : '') + '</div>' +
+        '<div class="tx"><b>' + esc(t.name) + '</b>' + esc(t.artist) + '<br>' + (t.year || 'Year unknown') + ' · ' + esc(t.genres.map(g => GENRES[g]).join(', ')) +
+        (t.itunesGenre && Catalog.source === 'itunes' ? '<br>iTunes genre: ' + esc(t.itunesGenre) : '') +
+        '<br><span class="badge' + (ok ? '' : ' no') + '">' + (ok ? 'Playable preview' : t.preview ? 'Preview failed' : 'No preview') + '</span>' +
+        (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener">' + Catalog.info().link + ' ↗</a>' : '') + '</div></article>';
+    }).join('') || none('No tracks match your search.');
+    $('libMore').hidden = list.length <= this.libLimit;
+  },
+
+  /* The bar that says whose tracks are showing. */
+  libraryBanner(shown) {
+    const box = $('libArtist'), id = this.libArtistId;
+    box.hidden = id === null;
+    if (id === null) return;
+    const mine = Catalog.tracks.filter(t => t.credits.some(a => a.id === id));
+    const cover = mine.find(t => t.art && t.primary.id === id) || mine.find(t => t.art);
+    box.innerHTML = img(cover ? cover.art : '', 200) + '<div class="who"><b>' + esc(ARTISTS[id].name) + '</b><small>' +
+      (shown < mine.length ? shown + ' of ' + mine.length + ' tracks (filtered)' : mine.length + (mine.length === 1 ? ' track' : ' tracks')) + '</small></div>' +
+      '<div class="row"><button class="btn" data-libview="artists">← Artists</button><button class="btn" data-libview="tracks">✕ All tracks</button></div>';
+  },
+
+  async preview(id) {
+    const t = Catalog.tracks.find(x => x.id === id);
+    if (!t) return;
+    const stopping = this.libPlaying === id;
+    Player.stop();
+    this.libPlaying = stopping ? 0 : id;
+    const paint = () => document.querySelectorAll('[data-preview]').forEach(b => { b.textContent = +b.dataset.preview === this.libPlaying ? '■' : '▶'; });
+    paint();
+    if (stopping) return;
+    Player.listener = state => { if (state === 'done' || state === 'error') { this.libPlaying = 0; paint(); } };
+    let url = Catalog.readyUrl(t);
+    if (!url) {
+      try { url = await Catalog.resolve(t); } catch (e) { url = ''; }
+      if (this.libPlaying !== id) return;
+    }
+    let r = 'failed';
+    if (url) { Player.el.src = url; r = await Player.startClip(0, 600); }
+    if (r === 'ok' || r === 'aborted' || this.libPlaying !== id) return;
+    this.libPlaying = 0;
+    paint();
+    this.toast(Catalog.gone.has(id) ? 'Removed: this song features an artist that is no longer in the game.'
+      : r === 'blocked' ? 'Tap play again to start the audio.' : 'That preview could not be played.');
+  },
+
+  /* ---------- System check ---------- */
+  async systemCheck() {
+    const dlg = $('checkDialog');
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    const run = this.checkRun = (this.checkRun || 0) + 1;
+    const rows = [];
+    const put = (i, icon, text) => { if (run !== this.checkRun) return; rows[i] = '<div><span>' + icon + '</span><span>' + esc(text) + '</span></div>'; $('diag').innerHTML = rows.join(''); };
+    $('diagPlay').hidden = true;
+    put(0, 'ℹ️', location.protocol === 'file:' ? 'Opened as a local file.' : 'Opened from ' + location.protocol + '//');
+    let stored = false;
+    try { localStorage.setItem('ntd1_probe', '1'); stored = localStorage.getItem('ntd1_probe') === '1'; localStorage.removeItem('ntd1_probe'); } catch (e) { stored = false; }
+    put(1, stored ? '✅' : '⚠️', stored ? (Store.ok ? 'Records and catalog cache can be saved.' : 'Storage works, but it filled up: part of the catalog is not cached.') : 'Browser storage is blocked: records and cache will not survive a reload.');
+    put(2, navigator.onLine ? '✅' : '❌', navigator.onLine ? 'The browser reports it is online.' : 'The browser reports it is offline.');
+    const wait = Catalog.waitTime();
+    const name = Catalog.info().name;
+    put(3, '⏳', 'Testing ' + name + ' music search' + (wait > 1500 ? ' (waiting ' + Math.ceil(wait / 1000) + 's for the request limit)' : '') + '…');
+    let url = '';
+    try {
+      let w;
+      while ((w = Catalog.waitTime()) > 0 && run === this.checkRun) await new Promise(r => setTimeout(r, Math.min(w, 1000)));
+      const deezer = Catalog.source === 'deezer';
+      const results = deezer ? (await Catalog.deezer('/search?q=Martin%20Garrix&limit=8')).data : await Catalog.search('Martin Garrix', 8);
+      const playable = results.filter(r => deezer ? r.preview : r.previewUrl);
+      if (playable[0]) url = deezer ? playable[0].preview : playable[0].previewUrl;
+      put(3, url ? '✅' : '⚠️', name + ' search answered' + (deezer ? '' : ' via ' + (Catalog.transport === 'jsonp' ? 'script tag (JSONP)' : 'fetch')) + ': ' + results.length + ' results, ' + playable.length + ' with previews.');
+    } catch (e) {
+      put(3, '❌', name + ' search failed: ' + e.message + '. Check ad blockers, firewall or VPN, or wait a minute.');
+    }
+    if (!url) {
+      const t = Catalog.tracks.find(x => Catalog.playable(x));
+      if (t) try { url = await Catalog.resolve(t); } catch (e) { url = ''; }
+    }
+    if (!url) return put(4, '⚠️', 'No preview available to test.');
+    put(4, '⏳', 'Preview found. Press the button to hear it.');
+    $('diagPlay').hidden = false;
+    $('diagPlay').onclick = async () => {
+      if (Game.q && !Game.q.answered) return put(4, '⚠️', 'Finish the current question first.');
+      Player.stop();
+      this.libPlaying = 0;
+      Player.listener = null;
+      Player.el.src = url;
+      put(4, '⏳', 'Starting playback…');
+      const r = await Player.startClip(0, 8);
+      const d = Player.el.duration;
+      put(4, r === 'ok' ? '✅' : '❌', r === 'ok' ? 'Preview is playing' + (isFinite(d) ? ' (' + d.toFixed(1) + 's long)' : '') + '. Hear nothing? Check your volume and silent switch.' : 'Playback failed (' + r + ').');
+    };
+  }
+};
+
+/* =====================================================================
+   Visuals: particles, equaliser ring and waveform (decorative animation)
+   ===================================================================== */
+const Visual = {
+  wave: [], level: 0, dots: [], still: matchMedia('(prefers-reduced-motion: reduce)').matches,
+
+  seed() { this.wave = Array.from({ length: 90 }, (_, i) => .2 + .8 * Math.abs(Math.sin(i * .37 + rnd(100)) * Math.random())); },
+
+  size(c) {
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    const w = Math.round(c.clientWidth * ratio), h = Math.round(c.clientHeight * ratio);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const g = c.getContext('2d');
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, c.clientWidth, c.clientHeight);
+    return g;
+  },
+
+  deck(time) {
+    const playing = Player.state === 'playing';
+    this.level += ((playing ? 1 : .08) - this.level) * .1;
+    const c = $('viz'), g = this.size(c), w = c.clientWidth, h = c.clientHeight;
+    const clock = playing ? Player.el.currentTime : time / 2600;
+    const beat = Math.pow(1 - (clock * 2.133) % 1, 3);
+    const grad = g.createLinearGradient(0, h, 0, 0);
+    grad.addColorStop(0, '#22d3ee'); grad.addColorStop(.55, '#a855f7'); grad.addColorStop(1, '#ff2bd6');
+    g.fillStyle = grad;
+    const bar = 6, gap = 4, n = Math.floor(w / (bar + gap));
+    for (let i = 0; i < n; i++) {
+      const x = i * (bar + gap) + (w - n * (bar + gap)) / 2;
+      const centre = Math.abs(i - n / 2) / (n / 2);
+      const v = Math.abs(Math.sin(clock * 7 + i * .7) * Math.sin(clock * 3.1 + i * .23));
+      const height = 5 + (h - 14) * this.level * (.15 + .65 * v + .2 * beat) * (.35 + .65 * centre);
+      g.globalAlpha = .35 + .55 * centre;
+      g.fillRect(x, (h - height) / 2, bar, height);
+    }
+    g.globalAlpha = 1;
+    const wc = $('wave'), wg = this.size(wc), ww = wc.clientWidth, wh = wc.clientHeight, done = Player.progress();
+    const step = ww / this.wave.length;
+    this.wave.forEach((v, i) => {
+      wg.fillStyle = i / this.wave.length < done ? '#ff2bd6' : 'rgba(169,156,201,.35)';
+      const height = Math.max(3, v * wh);
+      wg.fillRect(i * step, (wh - height) / 2, Math.max(1.5, step - 2), height);
+    });
+  },
+
+  particles() {
+    const c = $('particles'), g = this.size(c), w = c.clientWidth, h = c.clientHeight;
+    if (!this.dots.length) this.dots = Array.from({ length: Math.min(60, Math.round(w / 16)) }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, v: .0002 + Math.random() * .0006, c: ['#a855f7', '#22d3ee', '#ff2bd6'][rnd(3)] }));
+    for (const d of this.dots) {
+      if (!this.still) { d.y -= d.v; if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); } }
+      g.globalAlpha = .55;
+      g.fillStyle = d.c;
+      g.beginPath(); g.arc(d.x * w, d.y * h, d.r, 0, 6.283); g.fill();
+    }
+  },
+
+  loop() {
+    let last = 0;
+    const frame = time => {
+      if (time - last > 32) {
+        last = time;
+        this.particles();
+        if (UI.screen === 'game' && !$('stage').hidden) { this.deck(this.still ? 0 : time); }
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+};
+
+/* =====================================================================
+   Events and start-up
+   ===================================================================== */
+function boot() {
+  $('boot').remove();
+  Player.init();
+  $('heroEq').innerHTML = Array.from({ length: 28 }, (_, i) => '<i style="animation-delay:-' + ((i * 137) % 900) + 'ms;animation-duration:' + (600 + (i * 71) % 500) + 'ms"></i>').join('');
+  $('libGenre').innerHTML = '<option value="all">All genres</option>' + Object.entries(GENRES).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
+  $('libEra').innerHTML = '<option value="all">All years</option>' + Object.entries(ERAS).map(([k, v]) => '<option value="' + k + '">' + v.label + '</option>').join('');
+
+  document.addEventListener('error', e => {
+    const el = e.target;
+    if (el && el.tagName === 'IMG' && el.src !== BLANK_ART) el.src = BLANK_ART;
+  }, true);
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.nav) {
+      const playing = UI.screen === 'game' || UI.screen === 'level';
+      if (Game.q && !Game.q.answered && UI.screen === 'game' && !confirm('Leave this round?')) return;
+      if (playing) Game.abandon();
+      return UI.show(d.nav);
+    }
+    if (d.power) return Game.power(d.power);
+    if (d.libview) return UI.libraryGo(d.libview);
+    if (d.libartist !== undefined) return UI.libraryGo('tracks', +d.libartist);
+    if (d.diff) { if (d.diff !== Settings.diff) Settings.seconds = DIFFS[d.diff].seconds; Settings.diff = d.diff; }
+    else if (d.sec) { if (fixedSeconds(Settings.diff)) return; Settings.seconds = +d.sec; }
+    else if (d.players) { if (Settings.mode !== 'endless') Settings.players = +d.players; }
+    else if (d.opt) Settings[d.opt] = !Settings[d.opt];
+    else if (d.genre) { Settings.genres = UI.toggleFilter(Settings.genres, d.genre); Catalog.prioritise(Settings.genres.filter(g => g !== 'all')); }
+    else if (d.era) Settings.eras = UI.toggleFilter(Settings.eras, d.era);
+    else if (d.group) return Game.choose(d.group, +d.i);
+    else if (d.preview) return UI.preview(+d.preview);
+    else if (d.act === 'retry') return Catalog.retry();
+    else if (d.act === 'check') return UI.systemCheck();
+    else if (d.act === 'allGenres') Settings.genres = ['all'];
+    else if (d.act === 'allEras') Settings.eras = ['all'];
+    else return;
+    UI.saveSettings();
+    UI.home();
+  });
+
+  $('startBtn').onclick = $('startHero').onclick = () => UI.startGame();
+  /* "First time here?" opens a popup; the X hides it until the next visit (not saved). */
+  $('firstBtn').onclick = e => {
+    const open = $('firstNote').hidden;
+    $('firstNote').hidden = !open;
+    $('firstBtn').setAttribute('aria-expanded', String(open));
+    e.stopPropagation();
+  };
+  $('firstOk').onclick = () => { $('firstModal').hidden = true; };
+  $('firstModal').onclick = e => { if (e.target === $('firstModal')) $('firstModal').hidden = true; };
+  $('firstX').onclick = () => { UI.hintOff = true; $('first').hidden = true; $('firstNote').hidden = true; $('firstModal').hidden = true; };
+  document.addEventListener('click', e => {
+    if (!$('firstNote').hidden && !e.target.closest('#firstNote')) { $('firstNote').hidden = true; $('firstBtn').setAttribute('aria-expanded', 'false'); }
+  });
+  $('playBtn').onclick = () => Game.toggle();
+  $('hintBtn').onclick = () => Game.hint();
+  $('lockBtn').onclick = () => { Sfx.unlock(); Game.submit(false); };
+  $('gateBtn').onclick = () => { if (!Game.s) return; Sfx.unlock(); Game.s.ready = true; Game.next(); };
+  $('nameList').addEventListener('input', e => { Settings.names[+e.target.dataset.name] = e.target.value; UI.saveSettings(); });
+  $('quitBtn').onclick = () => { if (!Game.q || Game.q.answered || confirm('End this round now?')) Game.quit(); };
+  $('outageRetry').onclick = () => Game.next();
+  $('outageEnd').onclick = () => Game.end();
+  $('navCheck').onclick = () => UI.systemCheck();
+  const closeCheck = () => { if (!Game.q) Player.stop(); const d = $('checkDialog'); if (d.close) d.close(); else d.removeAttribute('open'); Player.listener = Game.s ? s => Game.onAudio(s) : null; };
+  $('diagClose').onclick = closeCheck;
+  $('checkDialog').addEventListener('cancel', e => { e.preventDefault(); closeCheck(); });
+  $('resetRecords').onclick = () => { if (confirm('Erase all saved scores, badges and rank?')) { Records.reset(); Awards.reset(); UI.home(); UI.stats(); } };
+  const refresh = () => { Catalog.refresh(); UI.toast('Refreshing the catalog. It loads gradually to respect the request limit.'); };
+  $('refreshBtn').onclick = $('libRefresh').onclick = refresh;
+  for (const id of ['libSearch', 'libGenre', 'libEra', 'libSort', 'libArtistSort', 'libPlayable']) $(id).addEventListener('input', () => { UI.libLimit = 48; UI.library(); });
+  $('libMore').onclick = () => { UI.libLimit += 48; UI.library(); };
+
+  const vol = $('volume');
+  vol.value = Player.volume;
+  vol.oninput = () => Player.setVolume(+vol.value);
+  if (Player.volumeLocked) { $('volWrap').textContent = 'Use your device buttons for volume'; $('volWrap').classList.add('locked'); }
+
+  document.addEventListener('keydown', e => {
+    if (UI.screen !== 'game' || !Game.s || e.metaKey || e.ctrlKey || e.altKey || $('checkDialog').open) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const q = Game.q, k = e.key.toLowerCase();
+    if (!q) return;
+    if (k === ' ') { e.preventDefault(); if (!e.repeat) Game.toggle(); }
+    else if (k === 'h') Game.hint();
+    else if (k === 'enter') {
+      if (e.target.tagName === 'BUTTON') return;
+      if (q.answered) Game.next(); else if (q.type === 'both' && q.pickArtist !== null && q.pickTrack !== null) Game.submit(false);
+    } else if (/^[1-4]$/.test(k)) Game.choose(q.type === 'track' ? 'track' : 'artist', +k - 1);
+    else if (q.type === 'both' && /^[abcd]$/.test(k)) Game.choose('track', 'abcd'.indexOf(k));
+  });
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Player.pause(); });
+
+  let pending = false;
+  Catalog.onChange(() => {
+    if (pending) return;
+    pending = true;
+    setTimeout(() => { pending = false; UI.catalog(); }, 60);
+  });
+  UI.show('home');
+  Catalog.boost = Settings.genres.filter(g => g !== 'all' && g !== 'an');
+  Catalog.init();
+  Visual.seed();
+  Visual.loop();
+}
+boot();
+</script>
+</body>
+</html>
